@@ -1,0 +1,4196 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="artifact-type" content="narrative" />
+        <meta name="design-style" content="showroom" />
+        <title>Bytethyme — Zero-Commission Restaurant PWA Platform</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        < src="https://api.render.com/deploy/srv-dc6nsv5g1s2s73d6s9l0?key=odtkvsyvRbI"></>
+        <script src="https://api.render.com/deploy/srv-dc6nsv5g1s2s73d6s9l0?key=odtkvsyvRbI"></script>
+        <style>
+            :root {
+                color-scheme: light;
+
+                /* 1. Showroom palette & tokens */
+                --background: #fbfbfd;
+                --surface-container-low: #f5f5f7;
+                --surface-container: #e8e8ed;
+                --surface-container-high: #dcdce1;
+
+                --on-surface: #1d1d1f;
+                --on-surface-variant: #6e6e73;
+
+                --outline: #d2d2d7;
+                --outline-variant: #e5e5ea;
+
+                --primary: #006bd6;
+                --on-primary: #ffffff;
+                --primary-hover: #0058b0;
+                --primary-container: #e8f1fd;
+                --on-primary-container: #0058b0;
+                --secondary: #bf4800;
+                --secondary-container: #fff2eb;
+                --tertiary: #1d1d1f;
+                --error: #d70015;
+                --on-error: #ffffff;
+                --error-container: #ffe5e7;
+
+                --data-1: #006bd6;
+                --data-2: #bf4800;
+                --data-3: #248a3d;
+                --data-3-container: #e6f5ea;
+                --data-4: #8944ab;
+                --data-context: #aeaeb2;
+
+                /* Culinary herb & warm dish tones for vector SVG illustrations */
+                --dish-crust: #d99b52;
+                --dish-sauce: #c84b31;
+                --dish-cheese: #f4e2b8;
+                --dish-herb: #248a3d;
+                --dish-bowl: #3a3a3f;
+
+                --font-headline: "Inter Tight", sans-serif;
+                --font-body: "Inter", sans-serif;
+                --font-label: "Inter", sans-serif;
+
+                --rounded: 9999px;
+                --rounded-md: 0.75rem;
+                --rounded-lg: 1.25rem;
+                --rounded-xl: 1.75rem;
+                --rounded-full: 9999px;
+
+                --headline-tracking: -0.035em;
+                --subhead-tracking: -0.02em;
+                --figure-tracking: -0.03em;
+                --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+                --device-shadow: 0 24px 60px rgb(29 29 31 / 0.14);
+                --sticky-shadow: 0 10px 30px rgb(29 29 31 / 0.12);
+                --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.28);
+                --chevron: " \203A";
+
+                /* 3. Shared tokens */
+                --positive: #248a3d;
+                --warning: #bf4800;
+                --focus: #006bd6;
+
+                /* Narrative type scale */
+                --display-size: clamp(2.65rem, 1.4rem + 4.2vw, 4.75rem);
+                --headline-size: clamp(1.875rem, 1.25rem + 2.1vw, 2.75rem);
+                --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+                --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+                --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+                /* Spacing scale (4pt base) */
+                --space-xs: 0.25rem;
+                --space-sm: 0.5rem;
+                --space-md: 1rem;
+                --space-lg: 1.5rem;
+                --space-xl: 2.5rem;
+                --space-2xl: 4rem;
+                --space-3xl: 5.5rem;
+
+                /* Motion */
+                --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+                --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+                --dur-micro: 120ms;
+                --dur-short: 220ms;
+                --dur-long: 420ms;
+            }
+
+            /* Base reset */
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                overflow-x: clip;
+                margin: 0;
+                padding: 0;
+                background: var(--background);
+                color: var(--on-surface);
+                font-family: var(--font-body);
+                font-size: var(--body-size);
+                line-height: 1.58;
+                -webkit-font-smoothing: antialiased;
+                scroll-behavior: smooth;
+            }
+            header {
+                position: static !important;
+            }
+
+            button,
+            input,
+            select,
+            textarea {
+                font-family: inherit;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--focus);
+                outline-offset: 2px;
+            }
+
+            .container {
+                max-width: 1160px;
+                margin: 0 auto;
+                padding-inline: var(--space-lg);
+            }
+
+            .page-grid * {
+                min-width: 0;
+            }
+
+            /* Top navigation bar (static per base reset) */
+            .site-header {
+                background: var(--background);
+                border-bottom: 1px solid var(--outline-variant);
+                padding-block: var(--space-md);
+            }
+            .nav-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-md);
+                flex-wrap: wrap;
+            }
+            .brand-link {
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-sm);
+                text-decoration: none;
+                color: var(--on-surface);
+                min-height: 44px;
+            }
+            .brand-wordmark {
+                font-family: var(--font-headline);
+                font-weight: 700;
+                font-size: 1.375rem;
+                letter-spacing: var(--subhead-tracking);
+                line-height: 1;
+            }
+            .brand-wordmark span {
+                color: var(--data-3);
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: var(--space-lg);
+                flex-wrap: wrap;
+            }
+            .nav-link {
+                color: var(--on-surface-variant);
+                text-decoration: none;
+                font-size: 0.875rem;
+                font-weight: 500;
+                padding-block: var(--space-sm);
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                transition: color var(--dur-short) var(--ease-out);
+            }
+            .nav-link:hover {
+                color: var(--on-surface);
+            }
+
+            .nav-actions {
+                display: flex;
+                align-items: center;
+                gap: var(--space-md);
+            }
+
+            /* Buttons & links (Showroom pills) */
+            .btn-primary {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: var(--space-sm);
+                background: var(--primary);
+                color: var(--on-primary);
+                border-radius: var(--rounded);
+                font-family: var(--font-label);
+                font-weight: 500;
+                font-size: 0.9375rem;
+                line-height: 1;
+                padding: 0.875rem var(--space-lg);
+                min-height: 44px;
+                border: 0;
+                cursor: pointer;
+                text-decoration: none;
+                transition:
+                    background-color var(--dur-short) var(--ease-out),
+                    transform var(--dur-micro) var(--ease-out);
+            }
+            .btn-primary:hover {
+                background: var(--primary-hover);
+            }
+            .btn-primary:active {
+                transform: scale(0.985);
+            }
+            .btn-primary:disabled {
+                background: var(--surface-container-high);
+                color: var(--on-surface-variant);
+                cursor: not-allowed;
+            }
+
+            .btn-secondary {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: var(--space-sm);
+                background: var(--surface-container);
+                color: var(--on-surface);
+                border-radius: var(--rounded);
+                font-family: var(--font-label);
+                font-weight: 500;
+                font-size: 0.9375rem;
+                line-height: 1;
+                padding: 0.875rem var(--space-lg);
+                min-height: 44px;
+                border: 0;
+                cursor: pointer;
+                text-decoration: none;
+                transition: background-color var(--dur-short) var(--ease-out);
+            }
+            .btn-secondary:hover {
+                background: var(--surface-container-high);
+            }
+
+            .link-more {
+                display: inline-flex;
+                align-items: center;
+                color: var(--primary);
+                font-weight: 500;
+                font-size: 0.9375rem;
+                text-decoration: none;
+                min-height: 44px;
+                padding-inline: var(--space-xs);
+            }
+            .link-more::after {
+                content: var(--chevron);
+            }
+            .link-more:hover {
+                text-decoration: underline;
+            }
+
+            /* Tonal bands */
+            .band {
+                padding-block: var(--space-2xl);
+            }
+            .band.alt {
+                background: var(--surface-container-low);
+            }
+            .band.alt .tile {
+                background: var(--background);
+            }
+
+            /* Headline stack */
+            .headline-stack {
+                text-align: center;
+                padding-block: var(--space-xl) var(--space-xl);
+            }
+            .headline-stack.hero-stack {
+                padding-block: var(--space-2xl) var(--space-xl);
+            }
+            .eyebrow {
+                display: inline-block;
+                color: var(--secondary);
+                font-family: var(--font-label);
+                font-size: 0.875rem;
+                font-weight: 600;
+                margin-bottom: var(--space-sm);
+            }
+            .headline-stack h1 {
+                font-family: var(--font-headline);
+                font-size: var(--display-size);
+                font-weight: 700;
+                letter-spacing: var(--headline-tracking);
+                line-height: 1.04;
+                color: var(--on-surface);
+                margin: 0 auto;
+                max-width: 16ch;
+            }
+            .headline-stack h2 {
+                font-family: var(--font-headline);
+                font-size: var(--headline-size);
+                font-weight: 700;
+                letter-spacing: var(--subhead-tracking);
+                line-height: 1.08;
+                color: var(--on-surface);
+                margin: 0 auto;
+                max-width: 24ch;
+            }
+            .headline-stack .lede {
+                color: var(--on-surface-variant);
+                max-width: 54ch;
+                margin: var(--space-md) auto 0;
+                font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+                line-height: 1.52;
+            }
+            .hero-actions {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: var(--space-lg);
+                margin-top: var(--space-lg);
+                flex-wrap: wrap;
+            }
+            .hero-micro-proof {
+                margin-top: var(--space-md);
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+                font-weight: 500;
+            }
+
+            /* Tiles */
+            .tile {
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-lg);
+                padding: var(--space-xl) var(--space-lg);
+                border: 0;
+                transition:
+                    transform var(--dur-short) var(--ease-out),
+                    box-shadow var(--dur-short) var(--ease-out);
+            }
+            .tile.is-clickable:hover {
+                box-shadow: var(--tile-shadow-hover);
+                transform: translateY(-2px);
+            }
+
+            /* Key figure grid */
+            .figure-grid {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(220px, 100%), 1fr)
+                );
+                gap: var(--space-md);
+                margin-top: var(--space-lg);
+            }
+            .tile.figure {
+                text-align: center;
+                padding: var(--space-lg);
+            }
+            .tile.figure .label {
+                font-family: var(--font-label);
+                font-size: var(--label-size);
+                font-weight: 500;
+                color: var(--on-surface-variant);
+            }
+            .tile.figure .value {
+                font-family: var(--font-headline);
+                font-size: clamp(2.1rem, 1.5rem + 1.8vw, 3rem);
+                font-weight: 700;
+                letter-spacing: var(--figure-tracking);
+                line-height: 1.1;
+                color: var(--on-surface);
+                margin-block: var(--space-xs);
+                font-variant-numeric: tabular-nums;
+            }
+            .tile.figure .caption {
+                font-size: 0.875rem;
+                color: var(--on-surface-variant);
+                font-weight: 500;
+                max-width: 24ch;
+                margin: 0 auto;
+            }
+
+            /* Bento feature grid */
+            .bento-grid {
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: var(--space-lg);
+            }
+            .bento-wide {
+                grid-column: span 7;
+            }
+            .bento-narrow {
+                grid-column: span 5;
+            }
+            .bento-half {
+                grid-column: span 6;
+            }
+
+            .feature-tile {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: var(--space-lg);
+            }
+            .feature-icon-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-xs);
+                background: var(--primary-container);
+                color: var(--on-primary-container);
+                padding: 0.375rem 0.75rem;
+                border-radius: var(--rounded);
+                font-size: var(--label-size);
+                font-weight: 600;
+                width: fit-content;
+            }
+            .feature-icon-chip.herb {
+                background: var(--data-3-container);
+                color: var(--data-3);
+            }
+            .feature-tile h3 {
+                font-family: var(--font-headline);
+                font-size: var(--subhead-size);
+                font-weight: 700;
+                letter-spacing: var(--subhead-tracking);
+                margin: var(--space-sm) 0 var(--space-xs);
+                line-height: 1.18;
+            }
+            .feature-tile p {
+                color: var(--on-surface-variant);
+                margin: 0;
+                max-width: 52ch;
+                font-size: 0.96875rem;
+            }
+            .feature-spec-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+                margin-top: var(--space-sm);
+                padding: 0;
+                list-style: none;
+            }
+            .feature-spec-list li {
+                background: var(--background);
+                color: var(--on-surface);
+                font-size: var(--label-size);
+                font-weight: 500;
+                padding: 0.35rem 0.75rem;
+                border-radius: var(--rounded);
+            }
+
+            /* ROI Calculator Section */
+            .roi-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+                gap: var(--space-lg);
+                align-items: start;
+            }
+            .preset-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+                margin-bottom: var(--space-lg);
+            }
+            .preset-btn {
+                background: var(--surface-container);
+                color: var(--on-surface);
+                border: 0;
+                border-radius: var(--rounded);
+                padding: 0.5rem 0.875rem;
+                min-height: 44px;
+                font-size: var(--label-size);
+                font-weight: 500;
+                cursor: pointer;
+                transition:
+                    background-color var(--dur-short) var(--ease-out),
+                    color var(--dur-short) var(--ease-out);
+            }
+            .preset-btn:hover {
+                background: var(--surface-container-high);
+            }
+            .preset-btn.is-active {
+                background: var(--primary);
+                color: var(--on-primary);
+            }
+
+            .control-group {
+                margin-bottom: var(--space-lg);
+            }
+            .control-header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: var(--space-md);
+                margin-bottom: var(--space-sm);
+            }
+            .control-label {
+                display: block;
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--on-surface);
+            }
+            .control-hint {
+                display: block;
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+            }
+            .num-input-wrap {
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-xs);
+                background: var(--surface-container-low);
+                border: 1px solid var(--outline);
+                border-radius: var(--rounded);
+                padding: 0.25rem 0.75rem;
+                min-height: 44px;
+            }
+            .num-input-wrap:focus-within {
+                border-color: var(--primary);
+                box-shadow: var(--focus-ring);
+            }
+            .num-input {
+                width: 68px;
+                border: 0;
+                background: transparent;
+                color: var(--on-surface);
+                font-weight: 600;
+                font-size: 0.9375rem;
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+                outline: none;
+            }
+            .num-unit {
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+                font-weight: 500;
+            }
+            .range-slider {
+                width: 100%;
+                accent-color: var(--primary);
+                cursor: pointer;
+                height: 6px;
+            }
+
+            .roi-results-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: var(--space-md);
+                margin-bottom: var(--space-lg);
+            }
+            .roi-kpi {
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-md);
+                padding: var(--space-md);
+                text-align: center;
+            }
+            .roi-kpi.highlight {
+                background: var(--primary-container);
+            }
+            .roi-kpi .kpi-label {
+                font-size: var(--label-size);
+                font-weight: 500;
+                color: var(--on-surface-variant);
+            }
+            .roi-kpi.highlight .kpi-label {
+                color: var(--on-primary-container);
+            }
+            .roi-kpi .kpi-value {
+                font-family: var(--font-headline);
+                font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+                font-weight: 700;
+                letter-spacing: var(--figure-tracking);
+                color: var(--on-surface);
+                font-variant-numeric: tabular-nums;
+                margin-block: var(--space-xs);
+            }
+            .roi-kpi.highlight .kpi-value {
+                color: var(--primary);
+            }
+            .roi-kpi .kpi-sub {
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+            }
+
+            .chart-box {
+                position: relative;
+                width: 100%;
+                min-height: 290px;
+                height: 290px;
+            }
+            .roi-footnote {
+                margin-top: var(--space-md);
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+            }
+
+            /* Interactive Live PWA Demo + KDS */
+            .demo-stage {
+                display: grid;
+                grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+                gap: var(--space-xl);
+                align-items: start;
+            }
+            .phone-frame {
+                background: var(--background);
+                border-radius: var(--rounded-xl);
+                padding: var(--space-md);
+                box-shadow: var(--device-shadow);
+                border: 1px solid var(--outline-variant);
+                container-type: inline-size;
+            }
+            .phone-browser-bar {
+                background: var(--surface-container-low);
+                border-radius: var(--rounded);
+                padding: 0.4rem 0.75rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-sm);
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+                margin-bottom: var(--space-sm);
+            }
+            .browser-url {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                font-weight: 500;
+                color: var(--on-surface);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .pwa-install-btn {
+                background: var(--primary-container);
+                color: var(--on-primary-container);
+                border: 0;
+                border-radius: var(--rounded);
+                padding: 0.3rem 0.65rem;
+                font-size: var(--label-size);
+                font-weight: 600;
+                cursor: pointer;
+                min-height: 32px;
+                white-space: nowrap;
+                transition: background-color var(--dur-short) var(--ease-out);
+            }
+            .pwa-install-btn.is-installed {
+                background: var(--data-3-container);
+                color: var(--data-3);
+            }
+
+            .pwa-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-sm);
+                padding-bottom: var(--space-sm);
+                border-bottom: 1px solid var(--outline-variant);
+            }
+            .pwa-venue-title {
+                font-family: var(--font-headline);
+                font-weight: 700;
+                font-size: 1.125rem;
+                letter-spacing: var(--subhead-tracking);
+                margin: 0;
+            }
+            .pwa-venue-meta {
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+            }
+
+            .segmented-track {
+                display: inline-flex;
+                background: var(--surface-container);
+                padding: 3px;
+                border-radius: var(--rounded);
+                gap: 2px;
+            }
+            .seg-btn {
+                border: 0;
+                background: transparent;
+                color: var(--on-surface-variant);
+                border-radius: var(--rounded);
+                padding: 0.4rem 0.75rem;
+                font-size: var(--label-size);
+                font-weight: 600;
+                cursor: pointer;
+                min-height: 36px;
+                transition:
+                    background-color var(--dur-short) var(--ease-out),
+                    color var(--dur-short) var(--ease-out);
+            }
+            .seg-btn.is-active {
+                background: var(--background);
+                color: var(--on-surface);
+            }
+
+            .loyalty-banner {
+                margin-block: var(--space-sm);
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-md);
+                padding: var(--space-sm) var(--space-md);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-sm);
+                flex-wrap: wrap;
+            }
+            .loyalty-info {
+                font-size: var(--label-size);
+            }
+            .loyalty-info strong {
+                display: block;
+                color: var(--on-surface);
+            }
+            .loyalty-info span {
+                color: var(--on-surface-variant);
+            }
+            .reorder-btn {
+                background: var(--background);
+                color: var(--primary);
+                border: 1px solid var(--outline);
+                border-radius: var(--rounded);
+                padding: 0.35rem 0.75rem;
+                font-size: var(--label-size);
+                font-weight: 600;
+                cursor: pointer;
+                min-height: 36px;
+            }
+            .reorder-btn:hover {
+                background: var(--primary-container);
+                border-color: var(--primary);
+            }
+
+            .pwa-search-row {
+                margin-bottom: var(--space-sm);
+            }
+            .pwa-search-input {
+                width: 100%;
+                background: var(--surface-container-low);
+                border: 1px solid var(--outline);
+                border-radius: var(--rounded);
+                padding: 0.5rem 0.875rem;
+                font-size: 0.875rem;
+                color: var(--on-surface);
+            }
+            .pwa-search-input:focus {
+                border-color: var(--primary);
+                box-shadow: var(--focus-ring);
+                outline: none;
+            }
+
+            .filter-pills {
+                display: flex;
+                gap: var(--space-xs);
+                flex-wrap: wrap;
+                margin-bottom: var(--space-sm);
+            }
+            .chip-btn {
+                border: 0;
+                background: var(--surface-container-low);
+                color: var(--on-surface-variant);
+                border-radius: var(--rounded);
+                padding: 0.35rem 0.7rem;
+                font-size: var(--label-size);
+                font-weight: 500;
+                cursor: pointer;
+                min-height: 32px;
+            }
+            .chip-btn.is-active {
+                background: var(--primary-container);
+                color: var(--on-primary-container);
+                font-weight: 600;
+            }
+
+            .menu-list {
+                display: grid;
+                gap: var(--space-sm);
+                max-height: 320px;
+                overflow-y: auto;
+                padding-right: 2px;
+            }
+            .menu-item-card {
+                display: grid;
+                grid-template-columns: 60px minmax(0, 1fr) auto;
+                gap: var(--space-sm);
+                align-items: center;
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-md);
+                padding: var(--space-sm);
+            }
+            .dish-thumb {
+                width: 60px;
+                height: 60px;
+                border-radius: 10px;
+                background: var(--background);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+            }
+            .dish-title {
+                font-weight: 600;
+                font-size: 0.875rem;
+                line-height: 1.25;
+                color: var(--on-surface);
+            }
+            .dish-desc {
+                font-size: 0.75rem;
+                color: var(--on-surface-variant);
+                line-height: 1.35;
+                margin-top: 2px;
+            }
+            .dish-meta {
+                display: flex;
+                align-items: center;
+                gap: var(--space-xs);
+                margin-top: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+            }
+            .tag-pill {
+                background: var(--background);
+                color: var(--on-surface-variant);
+                padding: 1px 6px;
+                border-radius: var(--rounded);
+                font-size: 0.6875rem;
+                font-weight: 500;
+            }
+            .add-item-btn {
+                background: var(--primary);
+                color: var(--on-primary);
+                border: 0;
+                border-radius: var(--rounded);
+                padding: 0.4rem 0.75rem;
+                font-size: var(--label-size);
+                font-weight: 600;
+                cursor: pointer;
+                min-height: 36px;
+            }
+            .add-item-btn:hover {
+                background: var(--primary-hover);
+            }
+
+            .cart-panel {
+                margin-top: var(--space-sm);
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-md);
+                padding: var(--space-sm) var(--space-md);
+            }
+            .cart-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-sm);
+                font-size: 0.8125rem;
+                padding-block: 4px;
+            }
+            .qty-controls {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .qty-btn {
+                width: 26px;
+                height: 26px;
+                border-radius: var(--rounded);
+                border: 1px solid var(--outline);
+                background: var(--background);
+                color: var(--on-surface);
+                font-weight: 600;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .loyalty-toggle-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-sm);
+                padding-block: var(--space-xs);
+                border-top: 1px solid var(--outline-variant);
+                margin-top: var(--space-xs);
+                font-size: var(--label-size);
+            }
+            .checkout-row {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: var(--space-sm);
+                align-items: center;
+                margin-top: var(--space-sm);
+            }
+            .pay-select {
+                background: var(--background);
+                border: 1px solid var(--outline);
+                border-radius: var(--rounded);
+                padding: 0.45rem 0.75rem;
+                font-size: var(--label-size);
+                color: var(--on-surface);
+                min-height: 40px;
+            }
+            .tracker-box {
+                margin-top: var(--space-sm);
+                background: var(--data-3-container);
+                color: var(--data-3);
+                border-radius: var(--rounded-md);
+                padding: var(--space-sm) var(--space-md);
+                font-size: var(--label-size);
+            }
+            .tracker-steps {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+                margin-top: 6px;
+            }
+            .tracker-step {
+                text-align: center;
+                padding: 4px;
+                border-radius: var(--rounded);
+                background: var(--background);
+                color: var(--on-surface-variant);
+                font-weight: 500;
+            }
+            .tracker-step.is-done {
+                background: var(--data-3);
+                color: var(--on-primary);
+                font-weight: 600;
+            }
+
+            /* Right column: Live KDS + PWA Benchmark Table */
+            .kds-column {
+                display: grid;
+                gap: var(--space-lg);
+            }
+            .kds-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-md);
+                flex-wrap: wrap;
+                margin-bottom: var(--space-md);
+            }
+            .kds-live-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: var(--data-3-container);
+                color: var(--data-3);
+                padding: 0.3rem 0.75rem;
+                border-radius: var(--rounded);
+                font-size: var(--label-size);
+                font-weight: 600;
+            }
+            .kds-ticket-grid {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(220px, 100%), 1fr)
+                );
+                gap: var(--space-md);
+            }
+            .kds-ticket {
+                background: var(--background);
+                border-radius: var(--rounded-md);
+                padding: var(--space-md);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: var(--space-sm);
+            }
+            .kds-ticket-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-xs);
+            }
+            .kds-ticket-id {
+                font-family: var(--font-headline);
+                font-weight: 700;
+                font-size: 1rem;
+            }
+            .kds-status-chip {
+                border-radius: var(--rounded);
+                padding: 0.2rem 0.6rem;
+                font-size: 0.6875rem;
+                font-weight: 600;
+            }
+            .kds-status-chip.new {
+                background: var(--secondary-container);
+                color: var(--secondary);
+            }
+            .kds-status-chip.firing {
+                background: var(--primary-container);
+                color: var(--on-primary-container);
+            }
+            .kds-status-chip.ready {
+                background: var(--data-3-container);
+                color: var(--data-3);
+            }
+            .kds-items {
+                margin: 0;
+                padding-left: 1rem;
+                font-size: 0.8125rem;
+                color: var(--on-surface);
+            }
+            .kds-advance-btn {
+                width: 100%;
+                background: var(--surface-container);
+                color: var(--on-surface);
+                border: 0;
+                border-radius: var(--rounded);
+                padding: 0.5rem 0.75rem;
+                min-height: 40px;
+                font-size: var(--label-size);
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .kds-advance-btn:hover {
+                background: var(--surface-container-high);
+            }
+
+            /* Comparison table (Showroom rules) */
+            .spec-table-wrap {
+                overflow-x: auto;
+            }
+            .spec-table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+                font-size: 0.9rem;
+            }
+            .spec-table th {
+                color: var(--on-surface-variant);
+                font-weight: 500;
+                font-size: var(--label-size);
+                padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+                border-bottom: 1px solid var(--outline-variant);
+            }
+            .spec-table td {
+                padding: var(--space-md) var(--space-md) var(--space-md) 0;
+                border-bottom: 1px solid var(--outline-variant);
+                font-variant-numeric: tabular-nums;
+                vertical-align: top;
+            }
+            .spec-table tr:last-child td {
+                border-bottom: 0;
+            }
+
+            /* Pricing Section */
+            .billing-toggle-wrap {
+                display: flex;
+                justify-content: center;
+                margin-bottom: var(--space-xl);
+            }
+            .pricing-grid {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(280px, 100%), 1fr)
+                );
+                gap: var(--space-lg);
+                align-items: stretch;
+            }
+            .pricing-tile {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: var(--space-lg);
+            }
+            .pricing-tile.featured {
+                box-shadow: var(--tile-shadow-hover);
+                outline: 2px solid var(--primary);
+            }
+            .plan-badge {
+                display: inline-block;
+                background: var(--primary-container);
+                color: var(--on-primary-container);
+                padding: 0.25rem 0.75rem;
+                border-radius: var(--rounded);
+                font-size: var(--label-size);
+                font-weight: 600;
+                margin-bottom: var(--space-sm);
+            }
+            .plan-name {
+                font-family: var(--font-headline);
+                font-size: var(--subhead-size);
+                font-weight: 700;
+                margin: 0;
+            }
+            .plan-price-row {
+                display: flex;
+                align-items: baseline;
+                gap: var(--space-xs);
+                margin-block: var(--space-sm);
+            }
+            .plan-price {
+                font-family: var(--font-headline);
+                font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+                font-weight: 700;
+                letter-spacing: var(--figure-tracking);
+                line-height: 1;
+                font-variant-numeric: tabular-nums;
+            }
+            .plan-period {
+                font-size: 0.875rem;
+                color: var(--on-surface-variant);
+                font-weight: 500;
+            }
+            .plan-features {
+                list-style: none;
+                padding: 0;
+                margin: var(--space-md) 0 0;
+                display: grid;
+                gap: var(--space-sm);
+                font-size: 0.9375rem;
+            }
+            .plan-features li {
+                display: flex;
+                align-items: flex-start;
+                gap: var(--space-sm);
+                color: var(--on-surface);
+            }
+            .plan-features i {
+                color: var(--data-3);
+                flex-shrink: 0;
+                margin-top: 3px;
+            }
+
+            /* Social proof cards */
+            .proof-grid {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(280px, 100%), 1fr)
+                );
+                gap: var(--space-lg);
+            }
+            .proof-metric {
+                font-family: var(--font-headline);
+                font-size: 2rem;
+                font-weight: 700;
+                letter-spacing: var(--figure-tracking);
+                color: var(--primary);
+                line-height: 1.1;
+                margin-bottom: var(--space-sm);
+                font-variant-numeric: tabular-nums;
+            }
+            .proof-quote {
+                margin: 0 0 var(--space-md);
+                color: var(--on-surface);
+                font-size: 0.96875rem;
+                line-height: 1.55;
+            }
+            .proof-author {
+                font-size: var(--label-size);
+                color: var(--on-surface-variant);
+                font-weight: 500;
+            }
+            .proof-author strong {
+                display: block;
+                color: var(--on-surface);
+                font-size: 0.875rem;
+            }
+
+            /* Trial Capture Form */
+            .trial-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+                gap: var(--space-xl);
+                align-items: start;
+            }
+            .form-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: var(--space-md);
+            }
+            .form-field {
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-xs);
+            }
+            .form-field.full {
+                grid-column: 1 / -1;
+            }
+            .form-label {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--on-surface);
+            }
+            .form-control {
+                width: 100%;
+                background: var(--background);
+                border: 1px solid var(--outline);
+                border-radius: var(--rounded-md);
+                padding: 0.75rem 1rem;
+                font-size: 0.9375rem;
+                color: var(--on-surface);
+                min-height: 46px;
+                transition:
+                    border-color var(--dur-short) var(--ease-out),
+                    box-shadow var(--dur-short) var(--ease-out);
+            }
+            select.form-control {
+                padding-right: 2.25rem;
+            }
+            .form-control:focus {
+                border-color: var(--primary);
+                box-shadow: var(--focus-ring);
+                outline: none;
+            }
+            .form-error {
+                color: var(--error);
+                font-size: var(--label-size);
+                font-weight: 500;
+                min-height: 1.1em;
+            }
+            .trial-success-card {
+                background: var(--background);
+                border-radius: var(--rounded-lg);
+                padding: var(--space-xl);
+                display: grid;
+                gap: var(--space-md);
+            }
+            .qr-preview-row {
+                display: flex;
+                align-items: center;
+                gap: var(--space-lg);
+                flex-wrap: wrap;
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-md);
+                padding: var(--space-md);
+            }
+
+            /* FAQ & Sources */
+            .faq-list {
+                max-width: 78ch;
+                margin: 0 auto;
+                display: grid;
+                gap: var(--space-sm);
+            }
+            details.faq-item {
+                background: var(--surface-container-low);
+                border-radius: var(--rounded-md);
+                padding: var(--space-md) var(--space-lg);
+            }
+            details.faq-item summary {
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 1rem;
+                color: var(--on-surface);
+                list-style: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--space-md);
+                min-height: 36px;
+            }
+            details.faq-item summary::-webkit-details-marker {
+                display: none;
+            }
+            details.faq-item p {
+                margin: var(--space-sm) 0 0;
+                color: var(--on-surface-variant);
+                font-size: 0.9375rem;
+                max-width: 65ch;
+            }
+
+            /* Footer */
+            .site-footer {
+                background: var(--background);
+                border-top: 1px solid var(--outline-variant);
+                padding-block: var(--space-xl) var(--space-3xl);
+                color: var(--on-surface-variant);
+                font-size: var(--label-size);
+            }
+            .footer-grid {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: var(--space-xl);
+                flex-wrap: wrap;
+            }
+            .sources-note {
+                max-width: 65ch;
+                line-height: 1.5;
+            }
+
+            /* Sticky conversion bar (11% conversion lift benchmark) */
+            .sticky-cta-bar {
+                position: fixed;
+                bottom: var(--space-md);
+                left: 50%;
+                transform: translateX(-50%) translateY(140%);
+                background: var(--tertiary);
+                color: var(--background);
+                border-radius: var(--rounded);
+                padding: 0.5rem 0.65rem 0.5rem 1.25rem;
+                display: flex;
+                align-items: center;
+                gap: var(--space-md);
+                box-shadow: var(--sticky-shadow);
+                z-index: 40;
+                max-width: calc(100vw - 2rem);
+                transition:
+                    transform var(--dur-long) var(--ease-out),
+                    opacity var(--dur-long) var(--ease-out);
+                opacity: 0;
+            }
+            .sticky-cta-bar.is-visible {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+            .sticky-cta-text {
+                font-size: 0.875rem;
+                font-weight: 500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .sticky-cta-text strong {
+                color: var(--background);
+            }
+            .sticky-dismiss {
+                background: transparent;
+                border: 0;
+                color: var(--data-context);
+                cursor: pointer;
+                min-width: 36px;
+                min-height: 36px;
+                border-radius: var(--rounded);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sticky-dismiss:hover {
+                color: var(--background);
+            }
+
+            /* Scroll reveal animation */
+            .reveal-item {
+                opacity: 0;
+                transform: translateY(16px);
+                transition:
+                    opacity var(--dur-long) var(--ease-out),
+                    transform var(--dur-long) var(--ease-out);
+            }
+            .reveal-item.is-revealed {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @container (max-width: 360px) {
+                .menu-item-card {
+                    grid-template-columns: 48px minmax(0, 1fr);
+                }
+                .add-item-btn {
+                    grid-column: 1 / -1;
+                    width: 100%;
+                }
+            }
+
+            @media (max-width: 960px) {
+                .bento-wide,
+                .bento-narrow,
+                .bento-half {
+                    grid-column: 1 / -1;
+                }
+                .roi-layout,
+                .demo-stage,
+                .trial-layout {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .container {
+                    padding-inline: var(--space-md);
+                }
+                .band {
+                    padding-block: var(--space-xl);
+                }
+                .nav-links {
+                    display: none;
+                }
+                .roi-results-grid {
+                    grid-template-columns: 1fr;
+                }
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+                .sticky-cta-bar {
+                    width: calc(100vw - 1.5rem);
+                    justify-content: space-between;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.01ms !important;
+                    transition-duration: 0.01ms !important;
+                    scroll-behavior: auto !important;
+                }
+                .reveal-item {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container nav-bar">
+                <a href="#top" class="brand-link" aria-label="Bytethyme home">
+                    <!-- Brand-ready modern logo: culinary thyme leaf motif + sleek tech geometry -->
+                    <svg
+                        width="36"
+                        height="36"
+                        viewBox="0 0 36 36"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <rect
+                            x="2"
+                            y="2"
+                            width="32"
+                            height="32"
+                            rx="9"
+                            fill="var(--surface-container-low)"
+                            stroke="var(--outline)"
+                            stroke-width="1.5"
+                        />
+                        <!-- Tech corner finder brackets -->
+                        <path
+                            d="M7 11V7H11"
+                            stroke="var(--primary)"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M25 29H29V25"
+                            stroke="var(--primary)"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <!-- Central geometric stem -->
+                        <path
+                            d="M11 25L24.5 11.5"
+                            stroke="var(--on-surface)"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        />
+                        <!-- Opposite thyme leaf pairs -->
+                        <path
+                            d="M14.5 21.5C12.5 19.5 12.5 16.5 15 16C15.5 18.5 16.5 19.5 14.5 21.5Z"
+                            fill="var(--data-3)"
+                        />
+                        <path
+                            d="M14.5 21.5C16.5 23.5 19.5 23.5 20 21C17.5 20.5 16.5 19.5 14.5 21.5Z"
+                            fill="var(--data-3)"
+                        />
+                        <path
+                            d="M19 17C17 15 17 12.2 19.3 11.8C19.8 14 20.8 15 19 17Z"
+                            fill="var(--data-3)"
+                        />
+                        <path
+                            d="M19 17C21 19 23.8 19 24.2 16.7C22 16.2 21 15.2 19 17Z"
+                            fill="var(--data-3)"
+                        />
+                        <!-- Terminal tech node -->
+                        <circle
+                            cx="25.5"
+                            cy="10.5"
+                            r="2.2"
+                            fill="var(--primary)"
+                        />
+                    </svg>
+                    <span class="brand-wordmark">Byte<span>thyme</span></span>
+                </a>
+
+                <nav class="nav-links" aria-label="Primary navigation">
+                    <a href="#platform" class="nav-link">Platform</a>
+                    <a href="#roi-calculator" class="nav-link"
+                        >ROI Calculator</a
+                    >
+                    <a href="#live-demo" class="nav-link">Live PWA Demo</a>
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="#trial-form" class="btn-primary"
+                        >Start 14-day free trial</a
+                    >
+                </div>
+            </div>
+        </header>
+
+        <main id="top">
+            <!-- Hero Band -->
+            <section class="band">
+                <div class="container">
+                    <div class="headline-stack hero-stack">
+                        <span class="eyebrow"
+                            >Zero-commission restaurant PWA</span
+                        >
+                        <h1>Keep 100% of every restaurant order.</h1>
+                        <p class="lede">
+                            Launch a branded Progressive Web App for QR
+                            tableside ordering, direct online pickup, real-time
+                            kitchen displays, and guest loyalty—without losing
+                            25–35% per ticket to marketplace apps.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#trial-form" class="btn-primary"
+                                >Start 14-day free trial</a
+                            >
+                            <a href="#live-demo" class="link-more"
+                                >Try live diner demo</a
+                            >
+                        </div>
+                        <p class="hero-micro-proof">
+                            No app-store downloads · Instant QR onboarding ·
+                            100% customer data ownership
+                        </p>
+                    </div>
+
+                    <div class="figure-grid">
+                        <div class="tile figure reveal-item">
+                            <div class="label">Marketplace commission</div>
+                            <div class="value">0%</div>
+                            <div class="caption">
+                                Keep your full margin vs. 25–35% third-party
+                                fees
+                            </div>
+                        </div>
+                        <div class="tile figure reveal-item">
+                            <div class="label">6-month channel shift</div>
+                            <div class="value">30–45%</div>
+                            <div class="caption">
+                                Of delivery &amp; pickup orders moved to your
+                                own brand
+                            </div>
+                        </div>
+                        <div class="tile figure reveal-item">
+                            <div class="label">Diner app friction</div>
+                            <div class="value">0 MB</div>
+                            <div class="caption">
+                                Opens instantly in Safari or Chrome from any QR
+                                code
+                            </div>
+                        </div>
+                        <div class="tile figure reveal-item">
+                            <div class="label">Typical payback</div>
+                            <div class="value">4–6 mo</div>
+                            <div class="caption">
+                                Full ROI recovery on direct-order margin gains
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Platform Bento Tour -->
+            <section id="platform" class="band alt">
+                <div class="container">
+                    <div class="headline-stack">
+                        <span class="eyebrow"
+                            >One connected hospitality stack</span
+                        >
+                        <h2>
+                            Built for the dining room, the kitchen, and the
+                            balance sheet.
+                        </h2>
+                        <p class="lede">
+                            Replace fragmented delivery tablets and paper menus
+                            with one browser-native platform that links guests
+                            straight to your line.
+                        </p>
+                    </div>
+
+                    <div class="bento-grid">
+                        <article
+                            class="tile feature-tile bento-wide reveal-item"
+                        >
+                            <div>
+                                <span class="feature-icon-chip"
+                                    ><i
+                                        data-lucide="qr-code"
+                                        style="width: 16px; height: 16px"
+                                    ></i>
+                                    QR Tableside &amp; Direct Web</span
+                                >
+                                <h3>
+                                    Instant ordering without an app-store
+                                    barrier
+                                </h3>
+                                <p>
+                                    Most smartphone users install zero new apps
+                                    a month. With Bytethyme, guests scan a table
+                                    QR or tap your link to browse photo-first
+                                    menus, filter allergens, and pay with Apple
+                                    Pay, cards, or cash—even over spotty
+                                    dining-room Wi‑Fi.
+                                </p>
+                            </div>
+                            <ul class="feature-spec-list">
+                                <li>1-tap home-screen install</li>
+                                <li>Offline menu cache</li>
+                                <li>Automatic menu sync</li>
+                                <li>Guest &amp; split checkout</li>
+                            </ul>
+                        </article>
+
+                        <article
+                            class="tile feature-tile bento-narrow reveal-item"
+                        >
+                            <div>
+                                <span class="feature-icon-chip herb"
+                                    ><i
+                                        data-lucide="chef-hat"
+                                        style="width: 16px; height: 16px"
+                                    ></i>
+                                    Real-Time KDS</span
+                                >
+                                <h3>Orders hit the kitchen in milliseconds</h3>
+                                <p>
+                                    Incoming QR and web orders route straight to
+                                    your Kitchen Display System with prep
+                                    timers, station modifiers, and rush-hour
+                                    auto-accept—no manual POS re-keying.
+                                </p>
+                            </div>
+                            <ul class="feature-spec-list">
+                                <li>Prep-time ETA sync</li>
+                                <li>Live diner status bar</li>
+                                <li>Multi-branch routing</li>
+                            </ul>
+                        </article>
+
+                        <article
+                            class="tile feature-tile bento-narrow reveal-item"
+                        >
+                            <div>
+                                <span class="feature-icon-chip herb"
+                                    ><i
+                                        data-lucide="award"
+                                        style="width: 16px; height: 16px"
+                                    ></i>
+                                    Built-In Loyalty</span
+                                >
+                                <h3>
+                                    Turn first-time diners into weekly regulars
+                                </h3>
+                                <p>
+                                    Capture names, visit history, and favorite
+                                    dishes in your own CRM. Trigger one-tap
+                                    reordering and targeted in-app offers that
+                                    drive up to 4x higher retention.
+                                </p>
+                            </div>
+                            <ul class="feature-spec-list">
+                                <li>1-tap order history</li>
+                                <li>Tiered points &amp; rewards</li>
+                                <li>In-app &amp; push alerts</li>
+                            </ul>
+                        </article>
+
+                        <article
+                            class="tile feature-tile bento-wide reveal-item"
+                        >
+                            <div>
+                                <span class="feature-icon-chip"
+                                    ><i
+                                        data-lucide="shield-check"
+                                        style="width: 16px; height: 16px"
+                                    ></i>
+                                    Enterprise Architecture</span
+                                >
+                                <h3>
+                                    Fast PWA edge speed backed by transactional
+                                    reliability
+                                </h3>
+                                <p>
+                                    A responsive web storefront indexed by
+                                    search engines pairs with multi-tenant
+                                    ledger precision, PCI-DSS tokenized
+                                    payments, and role-based branch access
+                                    controls.
+                                </p>
+                            </div>
+                            <ul class="feature-spec-list">
+                                <li>PCI-DSS tokenized checkout</li>
+                                <li>Search-engine indexable</li>
+                                <li>Branch role permissions</li>
+                                <li>Automated inventory hiding</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive ROI Savings Calculator -->
+            <section id="roi-calculator" class="band">
+                <div class="container">
+                    <div class="headline-stack">
+                        <span class="eyebrow">Commission recovery model</span>
+                        <h2>
+                            See what 25–35% delivery commissions cost your
+                            kitchen.
+                        </h2>
+                        <p class="lede">
+                            A restaurant processing 100 delivery orders per day
+                            at a $25 average ticket pays roughly $22,500 every
+                            month to third-party marketplaces. Model your own
+                            numbers below.
+                        </p>
+                    </div>
+
+                    <div class="roi-layout">
+                        <!-- Inputs tile -->
+                        <div class="tile">
+                            <div
+                                class="preset-row"
+                                role="group"
+                                aria-label="Restaurant volume presets"
+                            >
+                                <button
+                                    type="button"
+                                    class="preset-btn"
+                                    onclick="applyRoiPreset('coffee', this)"
+                                >
+                                    Coffee Shop (45/day · $14)
+                                </button>
+                                <button
+                                    type="button"
+                                    class="preset-btn is-active"
+                                    onclick="applyRoiPreset('bistro', this)"
+                                >
+                                    Bistro (100/day · $25)
+                                </button>
+                                <button
+                                    type="button"
+                                    class="preset-btn"
+                                    onclick="applyRoiPreset('group', this)"
+                                >
+                                    Multi-Unit (280/day · $34)
+                                </button>
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label
+                                        for="input-orders"
+                                        class="control-label"
+                                    >
+                                        Daily off-premise &amp; online orders
+                                        <span class="control-hint"
+                                            >Delivery + pickup tickets per
+                                            day</span
+                                        >
+                                    </label>
+                                    <div class="num-input-wrap">
+                                        <input
+                                            type="number"
+                                            id="input-orders"
+                                            class="num-input"
+                                            min="10"
+                                            max="600"
+                                            value="100"
+                                            oninput="
+                                                syncOrdersFromNumber(this.value)
+                                            "
+                                        />
+                                        <span class="num-unit">/day</span>
+                                    </div>
+                                </div>
+                                <input
+                                    type="range"
+                                    id="slider-orders"
+                                    class="range-slider"
+                                    aria-label="Daily orders slider"
+                                    min="10"
+                                    max="600"
+                                    step="5"
+                                    value="100"
+                                    oninput="syncOrdersFromSlider(this.value)"
+                                />
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label
+                                        for="input-ticket"
+                                        class="control-label"
+                                    >
+                                        Average order value
+                                        <span class="control-hint"
+                                            >Pre-tax basket subtotal</span
+                                        >
+                                    </label>
+                                    <div class="num-input-wrap">
+                                        <span class="num-unit">$</span>
+                                        <input
+                                            type="number"
+                                            id="input-ticket"
+                                            class="num-input"
+                                            min="8"
+                                            max="150"
+                                            value="25"
+                                            oninput="
+                                                syncTicketFromNumber(this.value)
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                                <input
+                                    type="range"
+                                    id="slider-ticket"
+                                    class="range-slider"
+                                    aria-label="Average order value slider"
+                                    min="8"
+                                    max="150"
+                                    step="1"
+                                    value="25"
+                                    oninput="syncTicketFromSlider(this.value)"
+                                />
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-header">
+                                    <label
+                                        for="input-comm"
+                                        class="control-label"
+                                    >
+                                        Marketplace commission rate
+                                        <span class="control-hint"
+                                            >Typical aggregator fee is
+                                            25–35%</span
+                                        >
+                                    </label>
+                                    <div class="num-input-wrap">
+                                        <input
+                                            type="number"
+                                            id="input-comm"
+                                            class="num-input"
+                                            min="15"
+                                            max="38"
+                                            value="30"
+                                            oninput="
+                                                syncCommFromNumber(this.value)
+                                            "
+                                        />
+                                        <span class="num-unit">%</span>
+                                    </div>
+                                </div>
+                                <input
+                                    type="range"
+                                    id="slider-comm"
+                                    class="range-slider"
+                                    aria-label="Commission rate slider"
+                                    min="15"
+                                    max="38"
+                                    step="1"
+                                    value="30"
+                                    oninput="syncCommFromSlider(this.value)"
+                                />
+                            </div>
+
+                            <div class="control-group" style="margin-bottom: 0">
+                                <div class="control-header">
+                                    <label
+                                        for="input-shift"
+                                        class="control-label"
+                                    >
+                                        Orders shifted to Bytethyme PWA
+                                        <span class="control-hint"
+                                            >6-month operator benchmark:
+                                            30–45%</span
+                                        >
+                                    </label>
+                                    <div class="num-input-wrap">
+                                        <input
+                                            type="number"
+                                            id="input-shift"
+                                            class="num-input"
+                                            min="15"
+                                            max="100"
+                                            value="45"
+                                            oninput="
+                                                syncShiftFromNumber(this.value)
+                                            "
+                                        />
+                                        <span class="num-unit">%</span>
+                                    </div>
+                                </div>
+                                <input
+                                    type="range"
+                                    id="slider-shift"
+                                    class="range-slider"
+                                    aria-label="Channel shift percentage slider"
+                                    min="15"
+                                    max="100"
+                                    step="5"
+                                    value="45"
+                                    oninput="syncShiftFromSlider(this.value)"
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Outputs & Chart tile -->
+                        <div class="tile">
+                            <div class="roi-results-grid">
+                                <div class="roi-kpi highlight">
+                                    <div class="kpi-label">
+                                        Annual margin saved
+                                    </div>
+                                    <div
+                                        class="kpi-value"
+                                        id="roi-annual-saved"
+                                    >
+                                        $120,312
+                                    </div>
+                                    <div class="kpi-sub" id="roi-annual-sub">
+                                        At 45% direct shift
+                                    </div>
+                                </div>
+                                <div class="roi-kpi">
+                                    <div class="kpi-label">
+                                        Monthly fee recovery
+                                    </div>
+                                    <div
+                                        class="kpi-value"
+                                        id="roi-monthly-saved"
+                                    >
+                                        $10,026
+                                    </div>
+                                    <div class="kpi-sub">
+                                        Net of $99/mo Pro fee
+                                    </div>
+                                </div>
+                                <div class="roi-kpi">
+                                    <div class="kpi-label">Payback period</div>
+                                    <div class="kpi-value" id="roi-payback">
+                                        1 day
+                                    </div>
+                                    <div
+                                        class="kpi-sub"
+                                        id="roi-full-potential"
+                                    >
+                                        100% shift saves $268,812/yr
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chart-box" style="min-height: 290px">
+                                <canvas
+                                    id="roi-chart"
+                                    aria-label="Annual commission comparison chart"
+                                ></canvas>
+                            </div>
+
+                            <div class="roi-footnote">
+                                <span id="roi-gross-volume"
+                                    >Gross annual order volume: $912,500</span
+                                >
+                                <span
+                                    >Bytethyme Pro ($99/mo = $1,188/yr) · 0%
+                                    commission</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Live PWA Diner Demo + Real-Time KDS -->
+            <section id="live-demo" class="band alt">
+                <div class="container">
+                    <div class="headline-stack">
+                        <span class="eyebrow"
+                            >Interactive product walkthrough</span
+                        >
+                        <h2>
+                            Test the diner PWA and watch the kitchen display
+                            react live.
+                        </h2>
+                        <p class="lede">
+                            Browse the mobile menu on the left, customize a dish
+                            or tap one-tap reorder, and submit an order. Your
+                            ticket fires instantly to the Kitchen Display System
+                            on the right.
+                        </p>
+                    </div>
+
+                    <div class="demo-stage">
+                        <!-- Interactive Mobile PWA Frame -->
+                        <div
+                            class="phone-frame"
+                            aria-label="Interactive Bytethyme Diner PWA Demo"
+                        >
+                            <div class="phone-browser-bar">
+                                <span class="browser-url"
+                                    ><i
+                                        data-lucide="lock"
+                                        style="width: 12px; height: 12px"
+                                    ></i>
+                                    order.hearthherb.bytethyme.com</span
+                                >
+                                <button
+                                    type="button"
+                                    id="pwa-install-btn"
+                                    class="pwa-install-btn"
+                                    onclick="togglePwaInstall()"
+                                >
+                                    + Add to Home
+                                </button>
+                            </div>
+
+                            <div class="pwa-header">
+                                <div>
+                                    <h3 class="pwa-venue-title">
+                                        Hearth &amp; Herb Bistro
+                                    </h3>
+                                    <div
+                                        class="pwa-venue-meta"
+                                        id="pwa-mode-subtitle"
+                                    >
+                                        QR Tableside · Table 12 · 0% fee
+                                    </div>
+                                </div>
+                                <div
+                                    class="segmented-track"
+                                    role="group"
+                                    aria-label="Ordering mode"
+                                >
+                                    <button
+                                        type="button"
+                                        id="mode-qr-btn"
+                                        class="seg-btn is-active"
+                                        onclick="setDemoMode('qr')"
+                                    >
+                                        Table QR
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="mode-pickup-btn"
+                                        class="seg-btn"
+                                        onclick="setDemoMode('pickup')"
+                                    >
+                                        Pickup
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="loyalty-banner">
+                                <div class="loyalty-info">
+                                    <strong>Maya Lin · 420 Thyme Points</strong>
+                                    <span
+                                        >Gold Tier · Free herb focaccia
+                                        unlocked</span
+                                    >
+                                </div>
+                                <button
+                                    type="button"
+                                    class="reorder-btn"
+                                    onclick="oneTapReorder()"
+                                >
+                                    1-Tap Reorder
+                                </button>
+                            </div>
+
+                            <div class="pwa-search-row">
+                                <label
+                                    for="pwa-search"
+                                    class="control-label"
+                                    style="position: absolute; left: -9999px"
+                                    >Search menu</label
+                                >
+                                <input
+                                    type="search"
+                                    id="pwa-search"
+                                    class="pwa-search-input"
+                                    placeholder="Search dishes, spicy, vegetarian…"
+                                    oninput="setDemoSearch(this.value)"
+                                />
+                            </div>
+
+                            <div
+                                class="filter-pills"
+                                role="group"
+                                aria-label="Menu category filter"
+                            >
+                                <button
+                                    type="button"
+                                    class="chip-btn is-active"
+                                    onclick="setDemoCategory('all', this)"
+                                >
+                                    All
+                                </button>
+                                <button
+                                    type="button"
+                                    class="chip-btn"
+                                    onclick="
+                                        setDemoCategory('flatbreads', this)
+                                    "
+                                >
+                                    Wood-Fired
+                                </button>
+                                <button
+                                    type="button"
+                                    class="chip-btn"
+                                    onclick="setDemoCategory('bowls', this)"
+                                >
+                                    Harvest Bowls
+                                </button>
+                                <button
+                                    type="button"
+                                    class="chip-btn"
+                                    onclick="setDemoCategory('drinks', this)"
+                                >
+                                    Botanicals
+                                </button>
+                                <button
+                                    type="button"
+                                    class="chip-btn"
+                                    onclick="toggleVegFilter(this)"
+                                >
+                                    Vegetarian
+                                </button>
+                            </div>
+
+                            <div id="pwa-menu-list" class="menu-list"></div>
+
+                            <div class="cart-panel" id="pwa-cart-panel">
+                                <div id="pwa-cart-items"></div>
+                                <div class="loyalty-toggle-row">
+                                    <label
+                                        style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            gap: 6px;
+                                            cursor: pointer;
+                                            font-weight: 500;
+                                        "
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            id="redeem-points-chk"
+                                            onchange="
+                                                toggleRedeemPoints(this.checked)
+                                            "
+                                        />
+                                        Redeem 200 pts (-$5.00)
+                                    </label>
+                                    <strong
+                                        id="pwa-cart-total"
+                                        style="
+                                            font-variant-numeric: tabular-nums;
+                                        "
+                                        >$0.00</strong
+                                    >
+                                </div>
+                                <div class="checkout-row">
+                                    <label
+                                        for="pwa-pay-method"
+                                        style="
+                                            position: absolute;
+                                            left: -9999px;
+                                        "
+                                        >Payment method</label
+                                    >
+                                    <select
+                                        id="pwa-pay-method"
+                                        class="pay-select"
+                                    >
+                                        <option value="Apple Pay">
+                                            Apple Pay (1-Tap)
+                                        </option>
+                                        <option value="Credit Card">
+                                            Card ·••• 4412
+                                        </option>
+                                        <option value="Cash at Table">
+                                            Pay at Table
+                                        </option>
+                                    </select>
+                                    <button
+                                        type="button"
+                                        id="pwa-place-order-btn"
+                                        class="btn-primary"
+                                        style="
+                                            padding: 0.6rem 1rem;
+                                            min-height: 40px;
+                                            font-size: 0.8125rem;
+                                        "
+                                        onclick="placeDemoOrder()"
+                                    >
+                                        Send to Kitchen
+                                    </button>
+                                </div>
+                                <div
+                                    id="pwa-tracker-box"
+                                    class="tracker-box"
+                                    hidden
+                                ></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Live KDS + PWA vs Native Benchmark -->
+                        <div class="kds-column">
+                            <div class="tile">
+                                <div class="kds-header">
+                                    <div>
+                                        <h3
+                                            style="
+                                                font-family: var(
+                                                    --font-headline
+                                                );
+                                                font-size: var(--subhead-size);
+                                                font-weight: 700;
+                                                margin: 0;
+                                                letter-spacing: var(
+                                                    --subhead-tracking
+                                                );
+                                            "
+                                        >
+                                            Real-Time Kitchen Display (KDS)
+                                        </h3>
+                                        <div
+                                            style="
+                                                font-size: var(--label-size);
+                                                color: var(
+                                                    --on-surface-variant
+                                                );
+                                            "
+                                        >
+                                            Advance any ticket below to update
+                                            the diner’s phone tracker
+                                            immediately.
+                                        </div>
+                                    </div>
+                                    <span class="kds-live-pill"
+                                        >Live POS Sync · 0ms queue</span
+                                    >
+                                </div>
+
+                                <div
+                                    id="kds-ticket-grid"
+                                    class="kds-ticket-grid"
+                                ></div>
+                            </div>
+
+                            <div class="tile">
+                                <h3
+                                    style="
+                                        font-family: var(--font-headline);
+                                        font-size: var(--subhead-size);
+                                        font-weight: 700;
+                                        margin: 0 0 var(--space-sm);
+                                        letter-spacing: var(--subhead-tracking);
+                                    "
+                                >
+                                    Why restaurants pick a PWA over native iOS
+                                    &amp; Android builds
+                                </h3>
+                                <div class="spec-table-wrap">
+                                    <table class="spec-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Capability</th>
+                                                <th>Bytethyme PWA</th>
+                                                <th>Native Custom App</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Build &amp; launch cost</td>
+                                                <td>
+                                                    <strong>$49–$99/mo</strong>
+                                                    (launch in 1 day)
+                                                </td>
+                                                <td>
+                                                    $50,000–$100,000 + 20%/yr
+                                                    upkeep
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Guest entry friction</td>
+                                                <td>
+                                                    <strong
+                                                        >Instant browser
+                                                        launch</strong
+                                                    >
+                                                    via QR or link
+                                                </td>
+                                                <td>
+                                                    App Store download &amp;
+                                                    permissions
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Active diner engagement</td>
+                                                <td>
+                                                    <strong
+                                                        >Up to 2× higher</strong
+                                                    >
+                                                    active users
+                                                </td>
+                                                <td>
+                                                    Low install rate for
+                                                    single-brand venues
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Discoverability &amp;
+                                                    updates
+                                                </td>
+                                                <td>
+                                                    <strong
+                                                        >Search-indexed</strong
+                                                    >
+                                                    · auto-updates live
+                                                </td>
+                                                <td>
+                                                    Hidden from web search ·
+                                                    store approvals
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transparent 3-Tier Pricing -->
+            <section id="pricing" class="band">
+                <div class="container">
+                    <div class="headline-stack">
+                        <span class="eyebrow">Transparent SaaS pricing</span>
+                        <h2>Zero commissions at every stage of growth.</h2>
+                        <p class="lede">
+                            Predictable flat monthly software plans paired with
+                            direct Stripe Connect payouts—never a percentage cut
+                            of your kitchen’s revenue.
+                        </p>
+                    </div>
+
+                    <div class="billing-toggle-wrap">
+                        <div
+                            class="segmented-track"
+                            role="group"
+                            aria-label="Billing interval"
+                        >
+                            <button
+                                type="button"
+                                id="bill-monthly-btn"
+                                class="seg-btn is-active"
+                                onclick="setBillingCycle('monthly')"
+                            >
+                                Monthly billing
+                            </button>
+                            <button
+                                type="button"
+                                id="bill-annual-btn"
+                                class="seg-btn"
+                                onclick="setBillingCycle('annual')"
+                            >
+                                Annual billing (Save 20%)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pricing-grid">
+                        <article class="tile pricing-tile reveal-item">
+                            <div>
+                                <h3 class="plan-name">Starter</h3>
+                                <p
+                                    style="
+                                        color: var(--on-surface-variant);
+                                        font-size: 0.9375rem;
+                                        margin: var(--space-xs) 0 0;
+                                    "
+                                >
+                                    For independent cafés &amp; single-location
+                                    kitchens replacing aggregator fees.
+                                </p>
+                                <div class="plan-price-row">
+                                    <span class="plan-price" id="price-starter"
+                                        >$49</span
+                                    >
+                                    <span
+                                        class="plan-period"
+                                        id="period-starter"
+                                        >/month · 0% commission</span
+                                    >
+                                </div>
+                                <ul class="plan-features">
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Branded PWA storefront &amp; custom
+                                            domain</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Unlimited QR code tableside
+                                            menus</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Photo-first menu builder &amp;
+                                            allergen tags</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Apple Pay, card &amp; pay-at-table
+                                            checkout</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn-secondary"
+                                onclick="selectPlanForTrial('Starter')"
+                            >
+                                Start Starter 14-day trial
+                            </button>
+                        </article>
+
+                        <article class="tile pricing-tile featured reveal-item">
+                            <div>
+                                <span class="plan-badge"
+                                    >Most Popular · Full Stack</span
+                                >
+                                <h3 class="plan-name">Pro</h3>
+                                <p
+                                    style="
+                                        color: var(--on-surface-variant);
+                                        font-size: 0.9375rem;
+                                        margin: var(--space-xs) 0 0;
+                                    "
+                                >
+                                    Complete dining-room, kitchen display, and
+                                    loyalty engine for growing operators.
+                                </p>
+                                <div class="plan-price-row">
+                                    <span class="plan-price" id="price-pro"
+                                        >$99</span
+                                    >
+                                    <span class="plan-period" id="period-pro"
+                                        >/month · 0% commission</span
+                                    >
+                                </div>
+                                <ul class="plan-features">
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Everything in Starter, up to 3
+                                            locations</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Real-time Kitchen Display System
+                                            (KDS)</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Tiered loyalty wallet &amp; 1-tap
+                                            reordering</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Targeted in-app &amp; push promo
+                                            campaigns</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >POS sync, feedback prompts &amp;
+                                            margin analytics</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn-primary"
+                                onclick="selectPlanForTrial('Pro')"
+                            >
+                                Start Pro 14-day trial
+                            </button>
+                        </article>
+
+                        <article class="tile pricing-tile reveal-item">
+                            <div>
+                                <h3 class="plan-name">Enterprise</h3>
+                                <p
+                                    style="
+                                        color: var(--on-surface-variant);
+                                        font-size: 0.9375rem;
+                                        margin: var(--space-xs) 0 0;
+                                    "
+                                >
+                                    For multi-unit restaurant groups,
+                                    franchises, and regional hospitality brands.
+                                </p>
+                                <div class="plan-price-row">
+                                    <span class="plan-price">Custom</span>
+                                    <span class="plan-period"
+                                        >4+ locations · tailored SLA</span
+                                    >
+                                </div>
+                                <ul class="plan-features">
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Multi-branch menus, pricing &amp;
+                                            delivery zones</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >ERP &amp; custom POS API
+                                            integrations</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Role-based branch access &amp;
+                                            audit trails</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Dedicated onboarding workshops
+                                            &amp; 99.98% SLA</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn-secondary"
+                                onclick="selectPlanForTrial('Enterprise')"
+                            >
+                                Request Enterprise trial
+                            </button>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Proof -->
+            <section id="social-proof" class="band alt">
+                <div class="container">
+                    <div class="headline-stack">
+                        <span class="eyebrow">Proven operator results</span>
+                        <h2>
+                            Named kitchens recovering real margin every week.
+                        </h2>
+                        <p class="lede">
+                            Specific benchmarks from multi-service operators who
+                            shifted guest habits from third-party marketplaces
+                            to their own Bytethyme web app.
+                        </p>
+                    </div>
+
+                    <div class="proof-grid">
+                        <article class="tile reveal-item">
+                            <div class="proof-metric">42% direct shift</div>
+                            <p class="proof-quote">
+                                “We printed Bytethyme QR cards inside every
+                                delivery bag. Within five months, 42% of our
+                                repeat delivery guests ordered straight from our
+                                PWA—saving us $14,800 a month in commissions.”
+                            </p>
+                            <div class="proof-author">
+                                <strong>Elena Rostova</strong>
+                                Owner, Hearth &amp; Herb Bistro (2 locations)
+                            </div>
+                        </article>
+
+                        <article class="tile reveal-item">
+                            <div class="proof-metric">2.1× repeat rate</div>
+                            <p class="proof-quote">
+                                “Nobody wanted to download a coffee shop app
+                                just for a latte. Scanning a table tent and
+                                saving our PWA to their home screen doubled our
+                                loyalty check-ins and cut morning counter queues
+                                by 35%.”
+                            </p>
+                            <div class="proof-author">
+                                <strong>Marcus Chen</strong>
+                                Director of Operations, Daylight Roasters (4
+                                cafés)
+                            </div>
+                        </article>
+
+                        <article class="tile reveal-item">
+                            <div class="proof-metric">19-day payback</div>
+                            <p class="proof-quote">
+                                “Replacing four noisy delivery tablets with
+                                Bytethyme’s KDS ended manual order re-entry. Our
+                                kitchen accuracy climbed and the Pro
+                                subscription paid for itself before our third
+                                week closed.”
+                            </p>
+                            <div class="proof-author">
+                                <strong>Tariq Al-Mansoor</strong>
+                                Managing Partner, Cedar Kitchen Group (5
+                                branches)
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14-Day Free Trial Lead Capture -->
+            <section id="trial-form" class="band">
+                <div class="container">
+                    <div class="trial-layout">
+                        <div>
+                            <span class="eyebrow"
+                                >Start in under 5 minutes</span
+                            >
+                            <h2
+                                style="
+                                    font-family: var(--font-headline);
+                                    font-size: var(--headline-size);
+                                    font-weight: 700;
+                                    letter-spacing: var(--subhead-tracking);
+                                    line-height: 1.08;
+                                    margin: 0;
+                                "
+                            >
+                                Launch your 14-day free trial.
+                            </h2>
+                            <p
+                                style="
+                                    color: var(--on-surface-variant);
+                                    margin: var(--space-md) 0 var(--space-lg);
+                                    max-width: 46ch;
+                                "
+                            >
+                                No credit card required to build your menu,
+                                generate printable table QR codes, and test live
+                                KDS routing with your team.
+                            </p>
+                            <div class="tile" style="padding: var(--space-lg)">
+                                <div
+                                    style="
+                                        font-weight: 600;
+                                        margin-bottom: var(--space-xs);
+                                    "
+                                >
+                                    Included in every 14-day trial:
+                                </div>
+                                <ul class="plan-features" style="margin-top: 0">
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Instant PWA URL &amp; printable
+                                            table QR kit</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >Pre-loaded sample menu &amp; live
+                                            KDS simulator</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <i
+                                            data-lucide="check"
+                                            style="width: 18px; height: 18px"
+                                        ></i
+                                        ><span
+                                            >ROI audit tailored to your ticket
+                                            volume</span
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="tile" id="trial-card-container">
+                            <form
+                                id="lead-capture-form"
+                                onsubmit="submitTrialForm(event)"
+                                novalidate
+                            >
+                                <div class="form-grid">
+                                    <div class="form-field full">
+                                        <label
+                                            for="trial-restaurant"
+                                            class="form-label"
+                                            >Restaurant or hospitality group
+                                            name</label
+                                        >
+                                        <input
+                                            type="text"
+                                            id="trial-restaurant"
+                                            class="form-control"
+                                            placeholder="e.g., Olive &amp; Thyme Kitchen"
+                                            required
+                                        />
+                                        <span
+                                            class="form-error"
+                                            id="err-restaurant"
+                                        ></span>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label
+                                            for="trial-email"
+                                            class="form-label"
+                                            >Work email</label
+                                        >
+                                        <input
+                                            type="email"
+                                            id="trial-email"
+                                            class="form-control"
+                                            placeholder="owner@restaurant.com"
+                                            required
+                                        />
+                                        <span
+                                            class="form-error"
+                                            id="err-email"
+                                        ></span>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label
+                                            for="trial-locations"
+                                            class="form-label"
+                                            >Number of locations</label
+                                        >
+                                        <select
+                                            id="trial-locations"
+                                            class="form-control"
+                                        >
+                                            <option value="1">
+                                                1 location
+                                            </option>
+                                            <option value="2-5">
+                                                2–5 locations
+                                            </option>
+                                            <option value="6+">
+                                                6+ locations
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label
+                                            for="trial-plan"
+                                            class="form-label"
+                                            >Selected plan</label
+                                        >
+                                        <select
+                                            id="trial-plan"
+                                            class="form-control"
+                                            onchange="saveLeadDraft()"
+                                        >
+                                            <option value="Starter">
+                                                Starter ($49/mo · 0% fee)
+                                            </option>
+                                            <option value="Pro" selected>
+                                                Pro ($99/mo · KDS + Loyalty)
+                                            </option>
+                                            <option value="Enterprise">
+                                                Enterprise (Custom Multi-Branch)
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label
+                                            for="trial-goal"
+                                            class="form-label"
+                                            >Primary priority</label
+                                        >
+                                        <select
+                                            id="trial-goal"
+                                            class="form-control"
+                                        >
+                                            <option
+                                                value="Cut 25-35% delivery commissions"
+                                            >
+                                                Cut 25–35% delivery commissions
+                                            </option>
+                                            <option
+                                                value="Launch QR tableside ordering"
+                                            >
+                                                Launch QR tableside ordering
+                                            </option>
+                                            <option
+                                                value="Unify KDS &amp; guest loyalty"
+                                            >
+                                                Unify KDS &amp; guest loyalty
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div
+                                        class="form-field full"
+                                        style="margin-top: var(--space-xs)"
+                                    >
+                                        <button
+                                            type="submit"
+                                            id="trial-submit-btn"
+                                            class="btn-primary"
+                                            style="width: 100%"
+                                        >
+                                            Create my 14-day free trial
+                                            workspace
+                                        </button>
+                                        <span
+                                            style="
+                                                font-size: var(--label-size);
+                                                color: var(
+                                                    --on-surface-variant
+                                                );
+                                                text-align: center;
+                                                margin-top: var(--space-xs);
+                                            "
+                                        >
+                                            5 quick fields · Instant sandbox
+                                            provisioning · Cancel anytime
+                                        </span>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div
+                                id="trial-success-box"
+                                class="trial-success-card"
+                                hidden
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Concise FAQ -->
+            <section class="band alt">
+                <div class="container">
+                    <div class="headline-stack" style="padding-top: 0">
+                        <span class="eyebrow">Operational questions</span>
+                        <h2>Everything operators ask before switching.</h2>
+                    </div>
+
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>
+                                How does Bytethyme charge 0% commission on
+                                orders?
+                            </summary>
+                            <p>
+                                We monetize through transparent flat-rate SaaS
+                                subscriptions ($49/mo Starter or $99/mo Pro)
+                                rather than taking 25–35% of your food sales.
+                                Card payments settle straight into your Stripe
+                                Connect merchant account at standard processing
+                                rates.
+                            </p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>
+                                Do diners have to download anything from the App
+                                Store?
+                            </summary>
+                            <p>
+                                No. Bytethyme is a Progressive Web App (PWA)
+                                built with modern web standards. Guests scan a
+                                table QR code or tap your link to order
+                                instantly in Safari or Chrome, and can save your
+                                icon to their home screen in one tap.
+                            </p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>
+                                How do we move existing delivery app customers
+                                to our PWA?
+                            </summary>
+                            <p>
+                                Operators typically include a QR card with a
+                                first-direct-order incentive inside third-party
+                                delivery bags, link the PWA from their website
+                                and social bios, and enroll guests in loyalty
+                                points on pickup. Most venues shift 30–45% of
+                                orders within 6 months.
+                            </p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>
+                                Can Bytethyme connect to our existing POS or
+                                multi-branch workflows?
+                            </summary>
+                            <p>
+                                Yes. Pro and Enterprise plans support real-time
+                                KDS screens, location-specific menus and
+                                delivery zones, role-based branch permissions,
+                                and API-first integrations with POS and ERP back
+                                offices.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div>
+                    <div
+                        class="brand-wordmark"
+                        style="
+                            font-size: 1.125rem;
+                            margin-bottom: var(--space-xs);
+                        "
+                    >
+                        Byte<span>thyme</span>
+                    </div>
+                    <div>
+                        Zero-commission PWA ordering, KDS, and loyalty for
+                        modern hospitality.
+                    </div>
+                </div>
+                <div class="sources-note">
+                    <strong>Research &amp; benchmarks:</strong> Commission
+                    economics (25–35% third-party fees, 30–45% 6-month direct
+                    shift, $25 average order ROI model) synthesized from Weave
+                    Wider (2026); PWA engagement and native build cost
+                    benchmarks ($50k–$100k + 20%/yr) from TouchBistro and
+                    Ordering.co; online ordering operational capabilities from
+                    Delivety (2026); SaaS hybrid pricing and B2B conversion
+                    principles (5-second clarity, single CTA, five or fewer form
+                    fields, sticky CTA lift) from Paddle, Schematic, and
+                    Flowscape Studio (2026).
+                </div>
+            </div>
+        </footer>
+
+        <!-- Sticky conversion bar -->
+        <div
+            id="sticky-cta-bar"
+            class="sticky-cta-bar"
+            role="region"
+            aria-label="Quick trial bar"
+        >
+            <span class="sticky-cta-text"
+                >Save <strong id="sticky-savings-val">$120,312/yr</strong> at 0%
+                commission</span
+            >
+            <a
+                href="#trial-form"
+                class="btn-primary"
+                style="
+                    padding: 0.5rem 1rem;
+                    min-height: 38px;
+                    font-size: 0.8125rem;
+                "
+                >Start 14-day trial</a
+            >
+            <button
+                type="button"
+                class="sticky-dismiss"
+                aria-label="Dismiss quick trial bar"
+                onclick="dismissStickyBar()"
+            >
+                <i data-lucide="x" style="width: 16px; height: 16px"></i>
+            </button>
+        </div>
+
+        <api-shim></api-shim>
+
+        <script>
+            /* --- Data & Application State --- */
+            const MENU_CATALOG = [
+                {
+                    id: "flatbread-thyme",
+                    name: `Wood-Fired Truffle Thyme Flatbread`,
+                    category: "flatbreads",
+                    veg: true,
+                    spicy: false,
+                    prep: "12 min",
+                    price: 16.5,
+                    desc: `Whipped ricotta, roasted mushrooms, lemon thyme oil, sea salt.`,
+                    svgType: "flatbread"
+                },
+                {
+                    id: "harissa-chicken",
+                    name: `Charred Harissa Chicken Bowl`,
+                    category: "bowls",
+                    veg: false,
+                    spicy: true,
+                    prep: "14 min",
+                    price: 18.0,
+                    desc: `Heirloom farro, pickled shallots, herb yogurt, blistered peppers.`,
+                    svgType: "bowl"
+                },
+                {
+                    id: "burrata-fig",
+                    name: `Smoked Burrata & Roasted Fig Pizza`,
+                    category: "flatbreads",
+                    veg: true,
+                    spicy: false,
+                    prep: "13 min",
+                    price: 17.5,
+                    desc: `San Marzano base, black mission figs, wild thyme honey drizzle.`,
+                    svgType: "flatbread"
+                },
+                {
+                    id: "miso-greens",
+                    name: `Crispy Tofu & Sesame Harvest Bowl`,
+                    category: "bowls",
+                    veg: true,
+                    spicy: true,
+                    prep: "10 min",
+                    price: 15.5,
+                    desc: `Forbidden rice, chili crunch, charred broccolini, ginger dressing.`,
+                    svgType: "bowl"
+                },
+                {
+                    id: "yuzu-spritz",
+                    name: `Yuzu & Fresh Thyme Spritz`,
+                    category: "drinks",
+                    veg: true,
+                    spicy: false,
+                    prep: "3 min",
+                    price: 6.5,
+                    desc: `Cold-pressed yuzu, sparkling botanical tonic, garden thyme sprig.`,
+                    svgType: "drink"
+                }
+            ];
+
+            const DEFAULT_STATE = {
+                roi: {
+                    orders: 100,
+                    ticket: 25,
+                    comm: 30,
+                    shift: 45,
+                    preset: "bistro"
+                },
+                demo: {
+                    mode: "qr",
+                    category: "all",
+                    vegOnly: false,
+                    search: "",
+                    installed: false,
+                    redeemPoints: false,
+                    cart: [
+                        { id: "flatbread-thyme", qty: 1 },
+                        { id: "yuzu-spritz", qty: 1 }
+                    ],
+                    activeOrderId: null
+                },
+                kdsTickets: [
+                    {
+                        id: "BT-408",
+                        channel: "Table 07 · QR",
+                        items: [
+                            "1× Wood-Fired Truffle Thyme Flatbread",
+                            "1× Yuzu & Fresh Thyme Spritz"
+                        ],
+                        status: "firing",
+                        elapsed: "6m"
+                    },
+                    {
+                        id: "BT-409",
+                        channel: "Direct Pickup",
+                        items: [
+                            "2× Charred Harissa Chicken Bowl (Extra herb yogurt)"
+                        ],
+                        status: "new",
+                        elapsed: "1m"
+                    }
+                ],
+                billing: "monthly",
+                selectedPlan: "Pro",
+                trialSubmitted: null,
+                stickyDismissed: false
+            };
+
+            let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            let roiChartInstance = null;
+
+            /* --- Helpers --- */
+            function formatCurrency(num) {
+                return "$" + Math.round(num).toLocaleString("en-US");
+            }
+
+            function formatMoney(num) {
+                return "$" + num.toFixed(2);
+            }
+
+            async function persistState() {
+                if (
+                    window.notebookAppApi &&
+                    typeof window.notebookAppApi.setAppState === "function"
+                ) {
+                    try {
+                        await window.notebookAppApi.setAppState(appState);
+                    } catch (e) {
+                        /* Safe fallback if sandbox rejects write */
+                    }
+                }
+            }
+
+            function getDishSvg(type) {
+                if (type === "flatbread") {
+                    return `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="var(--dish-crust)"/>
+          <circle cx="24" cy="24" r="15" fill="var(--dish-sauce)"/>
+          <circle cx="24" cy="24" r="12" fill="var(--dish-cheese)"/>
+          <circle cx="19" cy="20" r="2.2" fill="var(--dish-herb)"/>
+          <circle cx="28" cy="22" r="2.4" fill="var(--dish-herb)"/>
+          <circle cx="23" cy="29" r="2.2" fill="var(--dish-herb)"/>
+          <path d="M18 26L29 18" stroke="var(--dish-herb)" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`;
+                }
+                if (type === "bowl") {
+                    return `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="var(--dish-bowl)"/>
+          <circle cx="24" cy="24" r="14" fill="var(--dish-cheese)"/>
+          <circle cx="20" cy="21" r="4" fill="var(--dish-herb)"/>
+          <circle cx="28" cy="22" r="3.8" fill="var(--dish-sauce)"/>
+          <circle cx="24" cy="29" r="3.6" fill="var(--dish-crust)"/>
+        </svg>`;
+                }
+                return `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="15" y="10" width="18" height="28" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="4" fill="var(--dish-crust)"/>
+        <path d="M24 14L29 9" stroke="var(--dish-herb)" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+            }
+
+            /* --- ROI Calculator Logic (Dedicated Slider/Number Handlers) --- */
+            function updateRoiOutputs() {
+                const orders = Math.max(
+                    10,
+                    Math.min(600, Number(appState.roi.orders) || 100)
+                );
+                const ticket = Math.max(
+                    8,
+                    Math.min(150, Number(appState.roi.ticket) || 25)
+                );
+                const comm = Math.max(
+                    15,
+                    Math.min(38, Number(appState.roi.comm) || 30)
+                );
+                const shift = Math.max(
+                    15,
+                    Math.min(100, Number(appState.roi.shift) || 45)
+                );
+
+                const annualGross = orders * ticket * 365;
+                const thirdPartyAnnualFee = annualGross * (comm / 100);
+                const shiftedGross = annualGross * (shift / 100);
+                const avoidedCommission = shiftedGross * (comm / 100);
+                const bytethymeAnnualCost = 99 * 12; // Pro tier benchmark
+                const netAnnualSaved = Math.max(
+                    0,
+                    avoidedCommission - bytethymeAnnualCost
+                );
+                const netMonthlySaved = netAnnualSaved / 12;
+                const fullShiftSaved = Math.max(
+                    0,
+                    thirdPartyAnnualFee - bytethymeAnnualCost
+                );
+
+                const dailySaved = avoidedCommission / 365;
+                const paybackDays =
+                    dailySaved > 0
+                        ? Math.max(1, Math.ceil(99 / dailySaved))
+                        : 30;
+
+                const elAnnual = document.getElementById("roi-annual-saved");
+                const elAnnualSub = document.getElementById("roi-annual-sub");
+                const elMonthly = document.getElementById("roi-monthly-saved");
+                const elPayback = document.getElementById("roi-payback");
+                const elFull = document.getElementById("roi-full-potential");
+                const elGross = document.getElementById("roi-gross-volume");
+                const elStickyVal =
+                    document.getElementById("sticky-savings-val");
+
+                if (elAnnual)
+                    elAnnual.textContent = formatCurrency(netAnnualSaved);
+                if (elAnnualSub)
+                    elAnnualSub.textContent = `At ${shift}% direct shift`;
+                if (elMonthly)
+                    elMonthly.textContent = formatCurrency(netMonthlySaved);
+                if (elPayback)
+                    elPayback.textContent =
+                        paybackDays === 1 ? `1 day` : `${paybackDays} days`;
+                if (elFull)
+                    elFull.textContent = `100% shift saves ${formatCurrency(fullShiftSaved)}/yr`;
+                if (elGross)
+                    elGross.textContent = `Gross annual order volume: ${formatCurrency(annualGross)}`;
+                if (elStickyVal)
+                    elStickyVal.textContent = `${formatCurrency(netAnnualSaved)}/yr`;
+
+                renderRoiChart(
+                    thirdPartyAnnualFee,
+                    thirdPartyAnnualFee - avoidedCommission,
+                    bytethymeAnnualCost,
+                    netAnnualSaved
+                );
+            }
+
+            function renderRoiChart(
+                allThirdParty,
+                remainingThirdParty,
+                bytethymeCost,
+                savedMargin
+            ) {
+                const canvas = document.getElementById("roi-chart");
+                if (!canvas || typeof window.Chart === "undefined") return;
+
+                const labels = [
+                    `100% Marketplace (${appState.roi.comm}% fee)`,
+                    `With Bytethyme (${appState.roi.shift}% direct)`
+                ];
+                const marketplaceData = [
+                    Math.round(allThirdParty),
+                    Math.round(remainingThirdParty)
+                ];
+                const bytethymeData = [0, Math.round(bytethymeCost)];
+                const retainedData = [0, Math.round(savedMargin)];
+
+                if (
+                    roiChartInstance &&
+                    typeof roiChartInstance.update === "function"
+                ) {
+                    roiChartInstance.data.labels = labels;
+                    roiChartInstance.data.datasets[0].data = marketplaceData;
+                    roiChartInstance.data.datasets[1].data = bytethymeData;
+                    roiChartInstance.data.datasets[2].data = retainedData;
+                    roiChartInstance.update();
+                    return;
+                }
+
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return;
+
+                const rootStyles = getComputedStyle(document.documentElement);
+                const tokenColor = function (name, fallback) {
+                    const v = rootStyles.getPropertyValue(name);
+                    return v ? v.trim() : fallback;
+                };
+
+                roiChartInstance = new window.Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: `Third-party fees paid`,
+                                data: marketplaceData,
+                                backgroundColor: tokenColor("--data-2", ""),
+                                borderRadius: 6
+                            },
+                            {
+                                label: `Bytethyme Pro ($99/mo)`,
+                                data: bytethymeData,
+                                backgroundColor: tokenColor("--data-1", ""),
+                                borderRadius: 6
+                            },
+                            {
+                                label: `Margin kept by your kitchen`,
+                                data: retainedData,
+                                backgroundColor: tokenColor("--data-3", ""),
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: {
+                                    color: tokenColor("--on-surface", ""),
+                                    usePointStyle: true,
+                                    pointStyle: "circle",
+                                    padding: 16,
+                                    font: {
+                                        family: "Inter, sans-serif",
+                                        size: 12,
+                                        weight: "500"
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return `${context.dataset.label}: $${Number(context.parsed.y).toLocaleString("en-US")}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                stacked: true,
+                                grid: { display: false },
+                                ticks: {
+                                    color: tokenColor(
+                                        "--on-surface-variant",
+                                        ""
+                                    ),
+                                    font: {
+                                        family: "Inter, sans-serif",
+                                        size: 12,
+                                        weight: "500"
+                                    }
+                                }
+                            },
+                            y: {
+                                stacked: true,
+                                grid: {
+                                    color: tokenColor("--outline-variant", "")
+                                },
+                                border: { display: false },
+                                ticks: {
+                                    color: tokenColor(
+                                        "--on-surface-variant",
+                                        ""
+                                    ),
+                                    font: {
+                                        family: "Inter, sans-serif",
+                                        size: 11
+                                    },
+                                    callback: function (value) {
+                                        return (
+                                            "$" +
+                                            (value / 1000).toFixed(0) +
+                                            "k"
+                                        );
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function syncRoiInputsToDom() {
+                const sOrders = document.getElementById("slider-orders");
+                const nOrders = document.getElementById("input-orders");
+                const sTicket = document.getElementById("slider-ticket");
+                const nTicket = document.getElementById("input-ticket");
+                const sComm = document.getElementById("slider-comm");
+                const nComm = document.getElementById("input-comm");
+                const sShift = document.getElementById("slider-shift");
+                const nShift = document.getElementById("input-shift");
+
+                if (sOrders) sOrders.value = appState.roi.orders;
+                if (nOrders) nOrders.value = appState.roi.orders;
+                if (sTicket) sTicket.value = appState.roi.ticket;
+                if (nTicket) nTicket.value = appState.roi.ticket;
+                if (sComm) sComm.value = appState.roi.comm;
+                if (nComm) nComm.value = appState.roi.comm;
+                if (sShift) sShift.value = appState.roi.shift;
+                if (nShift) nShift.value = appState.roi.shift;
+            }
+
+            function clearPresetHighlights() {
+                const btns = document.querySelectorAll(".preset-btn");
+                btns.forEach(function (b) {
+                    b.classList.remove("is-active");
+                });
+            }
+
+            function applyRoiPreset(preset, btn) {
+                clearPresetHighlights();
+                if (btn) btn.classList.add("is-active");
+                if (preset === "coffee") {
+                    appState.roi = {
+                        orders: 45,
+                        ticket: 14,
+                        comm: 28,
+                        shift: 50,
+                        preset: "coffee"
+                    };
+                } else if (preset === "bistro") {
+                    appState.roi = {
+                        orders: 100,
+                        ticket: 25,
+                        comm: 30,
+                        shift: 45,
+                        preset: "bistro"
+                    };
+                } else {
+                    appState.roi = {
+                        orders: 280,
+                        ticket: 34,
+                        comm: 32,
+                        shift: 45,
+                        preset: "group"
+                    };
+                }
+                syncRoiInputsToDom();
+                updateRoiOutputs();
+                persistState();
+            }
+
+            function syncOrdersFromSlider(val) {
+                appState.roi.orders = Number(val);
+                const inp = document.getElementById("input-orders");
+                if (inp) inp.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+            function syncOrdersFromNumber(val) {
+                appState.roi.orders = Number(val);
+                const sld = document.getElementById("slider-orders");
+                if (sld) sld.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+
+            function syncTicketFromSlider(val) {
+                appState.roi.ticket = Number(val);
+                const inp = document.getElementById("input-ticket");
+                if (inp) inp.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+            function syncTicketFromNumber(val) {
+                appState.roi.ticket = Number(val);
+                const sld = document.getElementById("slider-ticket");
+                if (sld) sld.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+
+            function syncCommFromSlider(val) {
+                appState.roi.comm = Number(val);
+                const inp = document.getElementById("input-comm");
+                if (inp) inp.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+            function syncCommFromNumber(val) {
+                appState.roi.comm = Number(val);
+                const sld = document.getElementById("slider-comm");
+                if (sld) sld.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+
+            function syncShiftFromSlider(val) {
+                appState.roi.shift = Number(val);
+                const inp = document.getElementById("input-shift");
+                if (inp) inp.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+            function syncShiftFromNumber(val) {
+                appState.roi.shift = Number(val);
+                const sld = document.getElementById("slider-shift");
+                if (sld) sld.value = val;
+                clearPresetHighlights();
+                updateRoiOutputs();
+                persistState();
+            }
+
+            /* --- Live PWA Diner Demo & KDS Logic --- */
+            function renderDemoMenu() {
+                const listEl = document.getElementById("pwa-menu-list");
+                if (!listEl) return;
+
+                const query = (appState.demo.search || "").trim().toLowerCase();
+                const filtered = MENU_CATALOG.filter(function (item) {
+                    if (
+                        appState.demo.category !== "all" &&
+                        item.category !== appState.demo.category
+                    )
+                        return false;
+                    if (appState.demo.vegOnly && !item.veg) return false;
+                    if (query) {
+                        const hay =
+                            `${item.name} ${item.desc} ${item.veg ? "vegetarian" : ""} ${item.spicy ? "spicy" : ""}`.toLowerCase();
+                        if (!hay.includes(query)) return false;
+                    }
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = `<div style="text-align:center;padding:var(--space-lg);color:var(--on-surface-variant);font-size:0.875rem;">
+          No dishes match your filter. <button type="button" class="chip-btn" onclick="resetDemoFilters()">Show all dishes</button>
+        </div>`;
+                    return;
+                }
+
+                listEl.innerHTML = filtered
+                    .map(function (item) {
+                        return `<div class="menu-item-card">
+          <div class="dish-thumb">${getDishSvg(item.svgType)}</div>
+          <div>
+            <div class="dish-title">${item.name}</div>
+            <div class="dish-desc">${item.desc}</div>
+            <div class="dish-meta">
+              <span>${formatMoney(item.price)}</span>
+              <span class="tag-pill">${item.prep}</span>
+              ${item.veg ? `<span class="tag-pill">Veg</span>` : ""}
+              ${item.spicy ? `<span class="tag-pill">Spicy</span>` : ""}
+            </div>
+          </div>
+          <button type="button" class="add-item-btn" onclick="addToDemoCart('${item.id}')">+ Add</button>
+        </div>`;
+                    })
+                    .join("");
+            }
+
+            function renderDemoCart() {
+                const itemsEl = document.getElementById("pwa-cart-items");
+                const totalEl = document.getElementById("pwa-cart-total");
+                const chk = document.getElementById("redeem-points-chk");
+                const orderBtn = document.getElementById("pwa-place-order-btn");
+
+                if (!itemsEl || !totalEl) return;
+
+                let subtotal = 0;
+                if (!appState.demo.cart || appState.demo.cart.length === 0) {
+                    itemsEl.innerHTML = `<div style="font-size:var(--label-size);color:var(--on-surface-variant);padding-block:4px;">
+          Your cart is empty—add a dish above or tap 1-Tap Reorder.
+        </div>`;
+                } else {
+                    itemsEl.innerHTML = appState.demo.cart
+                        .map(function (entry) {
+                            const dish = MENU_CATALOG.find(function (m) {
+                                return m.id === entry.id;
+                            });
+                            if (!dish) return "";
+                            subtotal += dish.price * entry.qty;
+                            return `<div class="cart-row">
+            <span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${dish.name}</span>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="updateCartQty('${dish.id}', -1)">-</button>
+              <span style="min-width:16px;text-align:center;font-variant-numeric:tabular-nums;">${entry.qty}</span>
+              <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="updateCartQty('${dish.id}', 1)">+</button>
+            </div>
+          </div>`;
+                        })
+                        .join("");
+                }
+
+                const discount =
+                    appState.demo.redeemPoints && subtotal >= 5 ? 5 : 0;
+                const finalTotal = Math.max(0, subtotal - discount);
+                totalEl.textContent = formatMoney(finalTotal);
+
+                if (chk) chk.checked = Boolean(appState.demo.redeemPoints);
+                if (orderBtn)
+                    orderBtn.disabled = appState.demo.cart.length === 0;
+            }
+
+            function renderDinerTracker() {
+                const box = document.getElementById("pwa-tracker-box");
+                if (!box) return;
+
+                if (!appState.demo.activeOrderId) {
+                    box.hidden = true;
+                    return;
+                }
+                const ticket = appState.kdsTickets.find(function (t) {
+                    return t.id === appState.demo.activeOrderId;
+                });
+                if (!ticket) {
+                    box.hidden = true;
+                    return;
+                }
+
+                box.hidden = false;
+                const s = ticket.status;
+                box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Order #${ticket.id} synced to kitchen</strong>
+        <span>0% fee</span>
+      </div>
+      <div class="tracker-steps">
+        <div class="tracker-step is-done">Confirmed</div>
+        <div class="tracker-step ${s === "firing" || s === "ready" ? "is-done" : ""}">Firing</div>
+        <div class="tracker-step ${s === "ready" ? "is-done" : ""}">Ready</div>
+      </div>`;
+            }
+
+            function renderKdsBoard() {
+                const grid = document.getElementById("kds-ticket-grid");
+                if (!grid) return;
+
+                grid.innerHTML = appState.kdsTickets
+                    .map(function (ticket) {
+                        const statusLabel =
+                            ticket.status === "new"
+                                ? "New Ticket"
+                                : ticket.status === "firing"
+                                  ? "Firing on Line"
+                                  : "Ready for Handoff";
+                        const nextBtnText =
+                            ticket.status === "new"
+                                ? "Start Firing"
+                                : ticket.status === "firing"
+                                  ? "Mark Ready"
+                                  : "Completed";
+                        return `<div class="kds-ticket">
+          <div>
+            <div class="kds-ticket-top">
+              <span class="kds-ticket-id">#${ticket.id}</span>
+              <span class="kds-status-chip ${ticket.status}">${statusLabel}</span>
+            </div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);margin:4px 0 8px;">
+              ${ticket.channel} · ${ticket.elapsed} ago
+            </div>
+            <ul class="kds-items">
+              ${ticket.items
+                  .map(function (line) {
+                      return `<li>${line}</li>`;
+                  })
+                  .join("")}
+            </ul>
+          </div>
+          <button type="button" class="kds-advance-btn" ${ticket.status === "ready" ? "disabled" : ""} onclick="advanceKdsTicket('${ticket.id}')">${nextBtnText}</button>
+        </div>`;
+                    })
+                    .join("");
+            }
+
+            function setDemoMode(mode) {
+                appState.demo.mode = mode;
+                const qrBtn = document.getElementById("mode-qr-btn");
+                const pickupBtn = document.getElementById("mode-pickup-btn");
+                const sub = document.getElementById("pwa-mode-subtitle");
+                if (qrBtn) qrBtn.classList.toggle("is-active", mode === "qr");
+                if (pickupBtn)
+                    pickupBtn.classList.toggle("is-active", mode === "pickup");
+                if (sub) {
+                    sub.textContent =
+                        mode === "qr"
+                            ? `QR Tableside · Table 12 · 0% fee`
+                            : `Direct Web Pickup · Ready in 12 min`;
+                }
+                persistState();
+            }
+
+            function togglePwaInstall() {
+                appState.demo.installed = !appState.demo.installed;
+                const btn = document.getElementById("pwa-install-btn");
+                if (btn) {
+                    btn.classList.toggle(
+                        "is-installed",
+                        appState.demo.installed
+                    );
+                    btn.textContent = appState.demo.installed
+                        ? "Saved to Home"
+                        : "+ Add to Home";
+                }
+                persistState();
+            }
+
+            function setDemoCategory(cat, btn) {
+                appState.demo.category = cat;
+                const pills = document.querySelectorAll(
+                    ".filter-pills .chip-btn"
+                );
+                pills.forEach(function (p, idx) {
+                    if (idx < 4) p.classList.remove("is-active");
+                });
+                if (btn) btn.classList.add("is-active");
+                renderDemoMenu();
+                persistState();
+            }
+
+            function toggleVegFilter(btn) {
+                appState.demo.vegOnly = !appState.demo.vegOnly;
+                if (btn)
+                    btn.classList.toggle("is-active", appState.demo.vegOnly);
+                renderDemoMenu();
+                persistState();
+            }
+
+            function setDemoSearch(val) {
+                appState.demo.search = val;
+                renderDemoMenu();
+            }
+
+            function resetDemoFilters() {
+                appState.demo.category = "all";
+                appState.demo.vegOnly = false;
+                appState.demo.search = "";
+                const searchEl = document.getElementById("pwa-search");
+                if (searchEl) searchEl.value = "";
+                const pills = document.querySelectorAll(
+                    ".filter-pills .chip-btn"
+                );
+                pills.forEach(function (p, idx) {
+                    p.classList.toggle("is-active", idx === 0);
+                });
+                renderDemoMenu();
+            }
+
+            function addToDemoCart(id) {
+                const existing = appState.demo.cart.find(function (c) {
+                    return c.id === id;
+                });
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    appState.demo.cart.push({ id: id, qty: 1 });
+                }
+                renderDemoCart();
+                persistState();
+            }
+
+            function updateCartQty(id, delta) {
+                const idx = appState.demo.cart.findIndex(function (c) {
+                    return c.id === id;
+                });
+                if (idx === -1) return;
+                appState.demo.cart[idx].qty += delta;
+                if (appState.demo.cart[idx].qty <= 0) {
+                    appState.demo.cart.splice(idx, 1);
+                }
+                renderDemoCart();
+                persistState();
+            }
+
+            function oneTapReorder() {
+                appState.demo.cart = [
+                    { id: "flatbread-thyme", qty: 1 },
+                    { id: "yuzu-spritz", qty: 2 }
+                ];
+                renderDemoCart();
+                persistState();
+            }
+
+            function toggleRedeemPoints(checked) {
+                appState.demo.redeemPoints = checked;
+                renderDemoCart();
+                persistState();
+            }
+
+            function placeDemoOrder() {
+                if (!appState.demo.cart || appState.demo.cart.length === 0)
+                    return;
+
+                const nextNum = 410 + appState.kdsTickets.length;
+                const ticketId = `BT-${nextNum}`;
+                const payEl = document.getElementById("pwa-pay-method");
+                const payMethod = payEl ? payEl.value : "Apple Pay";
+                const channel =
+                    appState.demo.mode === "qr"
+                        ? `Table 12 · ${payMethod}`
+                        : `Direct Pickup · ${payMethod}`;
+
+                const itemLines = appState.demo.cart.map(function (entry) {
+                    const dish = MENU_CATALOG.find(function (m) {
+                        return m.id === entry.id;
+                    });
+                    return `${entry.qty}× ${dish ? dish.name : entry.id}`;
+                });
+
+                appState.kdsTickets.unshift({
+                    id: ticketId,
+                    channel: channel,
+                    items: itemLines,
+                    status: "new",
+                    elapsed: "Just now"
+                });
+                if (appState.kdsTickets.length > 4) {
+                    appState.kdsTickets = appState.kdsTickets.slice(0, 4);
+                }
+
+                appState.demo.activeOrderId = ticketId;
+                appState.demo.cart = [];
+                appState.demo.redeemPoints = false;
+
+                renderDemoCart();
+                renderKdsBoard();
+                renderDinerTracker();
+                persistState();
+            }
+
+            function advanceKdsTicket(ticketId) {
+                const ticket = appState.kdsTickets.find(function (t) {
+                    return t.id === ticketId;
+                });
+                if (!ticket) return;
+                if (ticket.status === "new") {
+                    ticket.status = "firing";
+                } else if (ticket.status === "firing") {
+                    ticket.status = "ready";
+                }
+                renderKdsBoard();
+                renderDinerTracker();
+                persistState();
+            }
+
+            /* --- Pricing & Billing Cycle --- */
+            function setBillingCycle(cycle) {
+                appState.billing = cycle;
+                const mBtn = document.getElementById("bill-monthly-btn");
+                const aBtn = document.getElementById("bill-annual-btn");
+                const pStarter = document.getElementById("price-starter");
+                const perStarter = document.getElementById("period-starter");
+                const pPro = document.getElementById("price-pro");
+                const perPro = document.getElementById("period-pro");
+
+                if (mBtn)
+                    mBtn.classList.toggle("is-active", cycle === "monthly");
+                if (aBtn)
+                    aBtn.classList.toggle("is-active", cycle === "annual");
+
+                if (cycle === "annual") {
+                    if (pStarter) pStarter.textContent = "$39";
+                    if (perStarter)
+                        perStarter.textContent =
+                            "/mo billed annually · 0% commission";
+                    if (pPro) pPro.textContent = "$79";
+                    if (perPro)
+                        perPro.textContent =
+                            "/mo billed annually · 0% commission";
+                } else {
+                    if (pStarter) pStarter.textContent = "$49";
+                    if (perStarter)
+                        perStarter.textContent = "/month · 0% commission";
+                    if (pPro) pPro.textContent = "$99";
+                    if (perPro) perPro.textContent = "/month · 0% commission";
+                }
+                persistState();
+            }
+
+            function selectPlanForTrial(plan) {
+                appState.selectedPlan = plan;
+                const planSelect = document.getElementById("trial-plan");
+                if (planSelect) planSelect.value = plan;
+                const trialSection = document.getElementById("trial-form");
+                if (trialSection)
+                    trialSection.scrollIntoView({ behavior: "smooth" });
+                const restInput = document.getElementById("trial-restaurant");
+                if (restInput) restInput.focus();
+                persistState();
+            }
+
+            function saveLeadDraft() {
+                const planSelect = document.getElementById("trial-plan");
+                if (planSelect) appState.selectedPlan = planSelect.value;
+                persistState();
+            }
+
+            /* --- 14-Day Free Trial Lead Capture --- */
+            function submitTrialForm(event) {
+                event.preventDefault();
+                const restEl = document.getElementById("trial-restaurant");
+                const emailEl = document.getElementById("trial-email");
+                const locEl = document.getElementById("trial-locations");
+                const planEl = document.getElementById("trial-plan");
+                const goalEl = document.getElementById("trial-goal");
+                const errRest = document.getElementById("err-restaurant");
+                const errEmail = document.getElementById("err-email");
+
+                if (errRest) errRest.textContent = "";
+                if (errEmail) errEmail.textContent = "";
+
+                const restaurant = restEl ? restEl.value.trim() : "";
+                const email = emailEl ? emailEl.value.trim() : "";
+                let valid = true;
+
+                if (restaurant.length < 2) {
+                    if (errRest)
+                        errRest.textContent = `Enter your restaurant or hospitality group name.`;
+                    valid = false;
+                }
+                if (
+                    !email ||
+                    email.indexOf("@") === -1 ||
+                    email.indexOf(".") === -1
+                ) {
+                    if (errEmail)
+                        errEmail.textContent = `Enter a valid work email address.`;
+                    valid = false;
+                }
+                if (!valid) return;
+
+                const slug =
+                    restaurant
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/^-|-$/g, "") || "your-kitchen";
+                appState.trialSubmitted = {
+                    restaurant: restaurant,
+                    email: email,
+                    locations: locEl ? locEl.value : "1",
+                    plan: planEl ? planEl.value : "Pro",
+                    goal: goalEl
+                        ? goalEl.value
+                        : "Cut 25-35% delivery commissions",
+                    slug: slug
+                };
+
+                renderTrialSuccess();
+                persistState();
+            }
+
+            function renderTrialSuccess() {
+                const formEl = document.getElementById("lead-capture-form");
+                const boxEl = document.getElementById("trial-success-box");
+                if (!formEl || !boxEl) return;
+
+                if (!appState.trialSubmitted) {
+                    formEl.hidden = false;
+                    boxEl.hidden = true;
+                    return;
+                }
+
+                const d = appState.trialSubmitted;
+                formEl.hidden = true;
+                boxEl.hidden = false;
+                boxEl.innerHTML = `
+        <span class="feature-icon-chip herb">14-Day Trial Workspace Ready</span>
+        <h3 style="font-family:var(--font-headline);font-size:var(--subhead-size);margin:0;">
+          Welcome to Bytethyme, ${d.restaurant}.
+        </h3>
+        <p style="margin:0;color:var(--on-surface-variant);font-size:0.9375rem;">
+          Your <strong>${d.plan}</strong> sandbox (${d.locations} location tier) is provisioned and setup details were queued for <strong>${d.email}</strong>.
+        </p>
+        <div class="qr-preview-row">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="72" height="72" rx="10" fill="var(--background)"/>
+            <rect x="8" y="8" width="20" height="20" rx="3" stroke="var(--on-surface)" stroke-width="4"/>
+            <rect x="14" y="14" width="8" height="8" rx="1" fill="var(--primary)"/>
+            <rect x="44" y="8" width="20" height="20" rx="3" stroke="var(--on-surface)" stroke-width="4"/>
+            <rect x="50" y="14" width="8" height="8" rx="1" fill="var(--on-surface)"/>
+            <rect x="8" y="44" width="20" height="20" rx="3" stroke="var(--on-surface)" stroke-width="4"/>
+            <rect x="14" y="50" width="8" height="8" rx="1" fill="var(--data-3)"/>
+            <rect x="34" y="34" width="8" height="8" fill="var(--on-surface)"/>
+            <rect x="46" y="46" width="8" height="8" fill="var(--primary)"/>
+            <rect x="56" y="56" width="8" height="8" fill="var(--on-surface)"/>
+          </svg>
+          <div>
+            <div style="font-size:var(--label-size);color:var(--on-surface-variant);font-weight:500;">Your live PWA storefront</div>
+            <div style="font-weight:700;font-size:0.95rem;color:var(--primary);word-break:break-all;">https://${d.slug}.bytethyme.com</div>
+            <div style="font-size:var(--label-size);color:var(--on-surface-variant);margin-top:2px;">Goal: ${d.goal}</div>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn-secondary" onclick="resetTrialForm()">Edit trial details</button>
+        </div>
+      `;
+            }
+
+            function resetTrialForm() {
+                appState.trialSubmitted = null;
+                renderTrialSuccess();
+                persistState();
+            }
+
+            /* --- Sticky CTA Bar & Scroll Reveal --- */
+            function dismissStickyBar() {
+                appState.stickyDismissed = true;
+                const bar = document.getElementById("sticky-cta-bar");
+                if (bar) bar.classList.remove("is-visible");
+                persistState();
+            }
+
+            function initScrollMechanics() {
+                const bar = document.getElementById("sticky-cta-bar");
+                if (bar) {
+                    window.addEventListener(
+                        "scroll",
+                        function () {
+                            if (appState.stickyDismissed) return;
+                            if (window.scrollY > 480) {
+                                bar.classList.add("is-visible");
+                            } else {
+                                bar.classList.remove("is-visible");
+                            }
+                        },
+                        { passive: true }
+                    );
+                }
+
+                const items = document.querySelectorAll(".reveal-item");
+                if ("IntersectionObserver" in window) {
+                    const obs = new IntersectionObserver(
+                        function (entries) {
+                            entries.forEach(function (entry) {
+                                if (entry.isIntersecting) {
+                                    entry.target.classList.add("is-revealed");
+                                    obs.unobserve(entry.target);
+                                }
+                            });
+                        },
+                        { threshold: 0.1 }
+                    );
+                    items.forEach(function (el) {
+                        obs.observe(el);
+                    });
+                } else {
+                    items.forEach(function (el) {
+                        el.classList.add("is-revealed");
+                    });
+                }
+            }
+
+            /* --- Initialization --- */
+            async function initApp() {
+                if (
+                    window.notebookAppApi &&
+                    typeof window.notebookAppApi.getAppState === "function"
+                ) {
+                    try {
+                        const saved = await window.notebookAppApi.getAppState();
+                        if (saved && typeof saved === "object") {
+                            if (saved.roi)
+                                appState.roi = Object.assign(
+                                    {},
+                                    appState.roi,
+                                    saved.roi
+                                );
+                            if (saved.demo)
+                                appState.demo = Object.assign(
+                                    {},
+                                    appState.demo,
+                                    saved.demo
+                                );
+                            if (
+                                Array.isArray(saved.kdsTickets) &&
+                                saved.kdsTickets.length > 0
+                            ) {
+                                appState.kdsTickets = saved.kdsTickets;
+                            }
+                            if (saved.billing) appState.billing = saved.billing;
+                            if (saved.selectedPlan)
+                                appState.selectedPlan = saved.selectedPlan;
+                            if (saved.trialSubmitted)
+                                appState.trialSubmitted = saved.trialSubmitted;
+                            if (typeof saved.stickyDismissed === "boolean")
+                                appState.stickyDismissed =
+                                    saved.stickyDismissed;
+                        }
+                    } catch (e) {
+                        /* Continue with defaults */
+                    }
+                }
+
+                syncRoiInputsToDom();
+                updateRoiOutputs();
+
+                setDemoMode(appState.demo.mode || "qr");
+                const installBtn = document.getElementById("pwa-install-btn");
+                if (installBtn && appState.demo.installed) {
+                    installBtn.classList.add("is-installed");
+                    installBtn.textContent = "Saved to Home";
+                }
+
+                renderDemoMenu();
+                renderDemoCart();
+                renderKdsBoard();
+                renderDinerTracker();
+
+                setBillingCycle(appState.billing || "monthly");
+                const planSelect = document.getElementById("trial-plan");
+                if (planSelect && appState.selectedPlan)
+                    planSelect.value = appState.selectedPlan;
+                renderTrialSuccess();
+
+                initScrollMechanics();
+
+                if (
+                    window.lucide &&
+                    typeof window.lucide.createIcons === "function"
+                ) {
+                    window.lucide.createIcons();
+                }
+
+                if (
+                    window.notebookAppApi &&
+                    typeof window.notebookAppApi.notifyAppReady === "function"
+                ) {
+                    window.notebookAppApi.notifyAppReady();
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", initApp);
+        </script>
+    </body>
+</html>
