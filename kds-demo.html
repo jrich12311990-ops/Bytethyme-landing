@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Bytethyme | Kitchen Display Demo</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202720;background:#f6f7f4;font-synthesis:none;text-rendering:optimizeLegibility;--green:#286344;--green-soft:#e8f1eb;--ink:#202720;--muted:#69746c;--line:#e1e6e1;--panel:#fff;--amber:#9a5a08;--amber-soft:#fff3dc;--blue:#285c91;--blue-soft:#eaf2fb}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}.shell{max-width:1180px;margin:auto;padding:28px 20px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{font-weight:800;letter-spacing:-.04em;font-size:1.28rem}.brand span{color:var(--green)}.demo-tag{font-size:.76rem;font-weight:700;color:var(--green);background:var(--green-soft);padding:7px 11px;border-radius:999px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;font-weight:800;color:var(--green)}h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.05em;line-height:1.05;margin:8px 0}.intro p{margin:8px 0 0;color:var(--muted);max-width:650px;line-height:1.5}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.role-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:650}.role-wrap select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 34px 10px 12px;background:#fff}.button{appearance:none;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;background:var(--green);color:white;min-height:42px}.button:hover{filter:brightness(.94)}.button:focus-visible,select:focus-visible{outline:3px solid #91b7a0;outline-offset:2px}.button.secondary{color:var(--ink);background:#edf0ec}.button:disabled{opacity:.5;cursor:not-allowed}.note{border:1px solid #e8dfc7;background:#fffaf0;color:#6c541d;padding:11px 14px;border-radius:12px;font-size:.84rem;margin:18px 0 20px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.metric,.board{background:var(--panel);border:1px solid var(--line);border-radius:16px}.metric{padding:15px 17px}.metric-label{color:var(--muted);font-size:.75rem;font-weight:700}.metric-value{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;margin-top:3px}.board{padding:18px}.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.board-head h2{font-size:1.03rem;margin:0;letter-spacing:-.02em}.board-head span{font-size:.8rem;color:var(--muted)}.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:13px}.ticket{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;display:grid;gap:13px}.ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ticket-id{font-size:1rem;font-weight:800;letter-spacing:-.02em}.ticket-channel{font-size:.78rem;color:var(--muted);margin-top:3px}.status{border-radius:999px;padding:5px 9px;font-size:.69rem;font-weight:800;white-space:nowrap}.status-new{background:var(--blue-soft);color:var(--blue)}.status-firing{background:var(--amber-soft);color:var(--amber)}.status-ready{background:var(--green-soft);color:var(--green)}.status-released{background:#edf0ec;color:#4f5c52}.items{margin:0;padding:0 0 0 18px;font-size:.88rem;line-height:1.6}.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.time-box{background:#f6f7f5;border-radius:9px;padding:8px 9px}.time-label{font-size:.67rem;color:var(--muted);font-weight:700}.time-value{font-size:.83rem;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}.ticket-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.action-hint{font-size:.74rem;color:var(--muted);line-height:1.35}.ticket-actions .button{font-size:.8rem;padding:9px 12px;min-height:38px;white-space:nowrap}.empty{padding:32px 16px;text-align:center;color:var(--muted);font-size:.9rem}.footer{margin-top:15px;text-align:center;font-size:.73rem;color:var(--muted)}
+    @media(max-width:680px){.shell{padding:18px 13px 32px}.topbar{margin-bottom:20px}.intro{display:block}.toolbar{margin-top:16px}.role-wrap{flex:1}.role-wrap select{flex:1}.metrics{gap:8px}.metric{padding:12px 10px}.metric-value{font-size:1.2rem}.board{padding:13px}.board-head{align-items:flex-start;flex-direction:column;gap:4px}.ticket-actions{align-items:flex-end}.tickets{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand">Byte<span>thyme</span></div><div class="demo-tag">INTERACTIVE PRODUCT DEMO · SAMPLE DATA</div></header>
+    <section class="intro" aria-labelledby="page-title">
+      <div><div class="eyebrow">Kitchen operations</div><h1 id="page-title">One ticket. Every station in sync.</h1><p>Walk through the FOH → kitchen → Expo handoff. BOH marks preparation complete; Expo owns the final release to the guest.</p></div>
+      <div class="toolbar"><label class="role-wrap" for="role-select">View as <select id="role-select"><option value="foh">FOH · Front of House</option><option value="boh">BOH · Kitchen</option><option value="expo">Expo · Final release</option></select></label><button class="button secondary" id="new-order" type="button">＋ Add sample order</button></div>
+    </section>
+    <div class="note"><strong>Demo only:</strong> sample tickets and timers run in this browser session. No login, live POS, or real order data is connected.</div>
+    <section class="metrics" aria-label="Ticket timing summary"><article class="metric"><div class="metric-label">ACTIVE TICKETS</div><div class="metric-value" id="active-count">—</div></article><article class="metric"><div class="metric-label">AVG. KITCHEN PREP</div><div class="metric-value" id="avg-prep">—</div></article><article class="metric"><div class="metric-label">AVG. EXPO HOLD</div><div class="metric-value" id="avg-expo">—</div></article></section>
+    <section class="board" aria-labelledby="board-title"><div class="board-head"><h2 id="board-title">Live ticket board</h2><span id="role-caption" aria-live="polite"></span></div><div class="tickets" id="tickets" aria-live="polite"></div></section>
+    <p class="footer">Timers show elapsed time for each completed or in-progress stage. Reloading resets this sample demo.</p>
+  </main>
+<script>
+  (() => {
+    const now = Date.now();
+    const tickets = [
+      { id: "BT-407", channel: "Table 12 · Dine in", items: ["1× Wood-Fired Truffle Thyme Flatbread", "1× Yuzu & Fresh Thyme Spritz"], status: "firing", receivedAt: now - 7 * 60000, startedAt: now - 5 * 60000 },
+      { id: "BT-408", channel: "Direct Pickup · Order ahead", items: ["1× Charred Harissa Chicken Bowl"], status: "ready", receivedAt: now - 11 * 60000, startedAt: now - 9 * 60000, readyAt: now - 2 * 60000 },
+      { id: "BT-409", channel: "Table 04 · Dine in", items: ["2× Garden Pesto Gnocchi", "1× Sparkling Citrus Cooler"], status: "new", receivedAt: now - 90000 }
+    ];
+    let nextNumber = 410;
+    const $ = (id) => document.getElementById(id);
+    const elapsed = (from, to = Date.now()) => from ? Math.max(0, Math.floor((to - from) / 1000)) : null;
+    const format = (seconds) => {
+      if (seconds == null) return "—";
+      const mins = Math.floor(seconds / 60), secs = seconds % 60;
+      return mins ? `${mins}m ${String(secs).padStart(2, "0")}s` : `${secs}s`;
+    };
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    function stageName(status) { return ({ new: "New order", firing: "In kitchen", ready: "Ready for Expo", released: "Released to guest" })[status]; }
+    function actionFor(ticket, role) {
+      if (role === "boh" && ticket.status === "new") return ["Start preparing", "firing"];
+      if (role === "boh" && ticket.status === "firing") return ["Mark ready for Expo", "ready"];
+      if (role === "expo" && ticket.status === "ready") return ["Release to guest", "released"];
+      return null;
+    }
+    function render() {
+      const role = $("role-select").value;
+      const roleText = { foh: "FOH view · Track guest orders and wait times", boh: "BOH view · Start prep and mark completed tickets ready", expo: "Expo view · Verify completed tickets and release them to guests" }[role];
+      $("role-caption").textContent = roleText;
+      const visible = tickets.filter(t => role === "foh" ? true : role === "boh" ? t.status !== "released" : t.status === "ready" || t.status === "released");
+      $("tickets").innerHTML = visible.length ? visible.map(ticket => {
+        const action = actionFor(ticket, role);
+        const prep = ticket.startedAt ? elapsed(ticket.startedAt, ticket.readyAt || ticket.releasedAt || Date.now()) : null;
+        const expo = ticket.readyAt ? elapsed(ticket.readyAt, ticket.releasedAt || Date.now()) : null;
+        const total = elapsed(ticket.receivedAt, ticket.releasedAt || Date.now());
+        const hint = role === "foh" ? (ticket.status === "released" ? `Guest handoff complete · Total ${format(total)}` : `Order progress · Total wait ${format(total)}`) : role === "boh" ? (ticket.status === "new" ? "Start the kitchen timer when prep begins." : ticket.status === "firing" ? "When all items are complete, mark the ticket ready for Expo." : "Kitchen complete. Expo controls final release.") : ticket.status === "ready" ? "Confirm the ticket, then release it to the guest." : "This ticket has been released.";
+        return `<article class="ticket"><div class="ticket-top"><div><div class="ticket-id">${escapeHtml(ticket.id)}</div><div class="ticket-channel">${escapeHtml(ticket.channel)}</div></div><span class="status status-${ticket.status}">${stageName(ticket.status)}</span></div><ul class="items">${ticket.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul><div class="times"><div class="time-box"><div class="time-label">ORDER WAIT</div><div class="time-value">${format(total)}</div></div><div class="time-box"><div class="time-label">KITCHEN PREP</div><div class="time-value">${format(prep)}</div></div><div class="time-box"><div class="time-label">EXPO HOLD</div><div class="time-value">${format(expo)}</div></div><div class="time-box"><div class="time-label">RECEIVED</div><div class="time-value">${new Date(ticket.receivedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</div></div></div><div class="ticket-actions"><span class="action-hint">${hint}</span>${action ? `<button class="button" type="button" data-ticket="${escapeHtml(ticket.id)}" data-next="${action[1]}">${action[0]}</button>` : ""}</div></article>`;
+      }).join("") : `<div class="empty">${role === "expo" ? "Nothing is waiting for Expo. Tickets appear here when BOH marks them ready." : "No tickets on this view."}</div>`;
+      const active = tickets.filter(t => t.status !== "released");
+      $("active-count").textContent = active.length;
+      const prepTimes = tickets.filter(t => t.readyAt).map(t => elapsed(t.startedAt, t.readyAt));
+      const expoTimes = tickets.filter(t => t.releasedAt).map(t => elapsed(t.readyAt, t.releasedAt));
+      const average = values => values.length ? format(Math.round(values.reduce((sum, n) => sum + n, 0) / values.length)) : "—";
+      $("avg-prep").textContent = average(prepTimes);
+      $("avg-expo").textContent = average(expoTimes);
+    }
+    $("role-select").addEventListener("change", render);
+    $("new-order").addEventListener("click", () => {
+      tickets.unshift({ id: `BT-${nextNumber++}`, channel: "Table 08 · Dine in", items: ["1× Wood-Fired Truffle Thyme Flatbread", "1× Sparkling Citrus Cooler"], status: "new", receivedAt: Date.now() });
+      render();
+    });
+    $("tickets").addEventListener("click", event => {
+      const button = event.target.closest("button[data-ticket]");
+      if (!button) return;
+      const ticket = tickets.find(t => t.id === button.dataset.ticket);
+      if (!ticket) return;
+      const at = Date.now();
+      if (button.dataset.next === "firing" && ticket.status === "new") { ticket.status = "firing"; ticket.startedAt = at; }
+      else if (button.dataset.next === "ready" && ticket.status === "firing") { ticket.status = "ready"; ticket.readyAt = at; }
+      else if (button.dataset.next === "released" && ticket.status === "ready") { ticket.status = "released"; ticket.releasedAt = at; }
+      render();
+    });
+    render();
+    window.setInterval(render, 1000);
+  })();
+</script>
+</body>
+</html>
